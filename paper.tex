@@ -1,0 +1,1044 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{construction}[theorem]{Construction}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\Sn}[1]{\|#1\|_{\mathrm{S}}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Ione}{\mathcal{I}_1}
+\newcommand{\I}{\mathcal{I}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Lat}{\operatorname{Lat}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathbb{E}}
+
+\title[A transitive operator on $L^p$, $1<p<\infty$]{An operator on $L^p[0,1]$, $1<p<\infty$, without non-trivial closed invariant subspaces}
+
+\author{Lee Marshall}
+
+\date{2 December 2026}
+
+
+
+\begin{document}
+\begin{abstract}
+We construct a single bounded linear operator $T$ on $L^1[0,1]$ which maps
+$L^p[0,1]$ into itself for every $1\le p\le\infty$, is a contraction and
+quasinilpotent on each of these spaces, and, for every $1<p<\infty$, has no
+closed invariant subspace in $L^p[0,1]$ other than $\{0\}$ and $L^p[0,1]$.
+In particular the invariant subspace problem has a negative answer on a
+reflexive Banach space. The method is that of the recent counterexample on
+$\ell^2$ due to Claude (Anthropic), \emph{A counterexample to the invariant
+subspace problem on $\ell^2$} (December 2026; Lean theorem
+\texttt{IspMinimal.\allowbreak exists\_no\_\allowbreak invariant\_subspace}): a tower of finite
+nilpotent blocks, each a small perturbation of many copies of the previous
+one. We replace orthogonal sums by mass-weighted $\ell^p$-sums, orthogonal
+projections by averaging projections of conditional-expectation type, Chebyshev's inequality by Markov's
+inequality on $p$-th and $q$-th moments, and orthogonal complements by
+annihilators in $L^q$; all finite-dimensional estimates are made in the
+norm $\max(\|\cdot\|_{L^1\to L^1},\|\cdot\|_{L^\infty\to L^\infty})$, which
+makes every constant independent of $p$. The proof is self-contained and
+uses no Hilbert-space structure; at $p=2$ it gives an independent proof of
+the $\ell^2$ result.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+A bounded operator $T$ on a Banach space $X$ is \emph{transitive} if its only
+closed invariant subspaces are $\{0\}$ and $X$. The invariant subspace problem
+asks whether every bounded operator on a separable infinite-dimensional
+Banach space has a non-trivial closed invariant subspace.
+
+For general Banach spaces the answer is negative. Enflo constructed the first
+transitive operator on a Banach space \cite{Enflo}.
+Read gave a further construction \cite{Read84} and then transitive operators
+on $\ell^1$ \cite{Read85} and on $c_0$ \cite{Read89}.
+Later work, for example Grivaux and Roginskaya \cite{GR}, systematised Read's
+constructions. The spaces of Read and of \cite{GR} are non-reflexive, and so,
+to our knowledge, is Enflo's.
+In the positive
+direction, Aronszajn and Smith \cite{AS} found invariant subspaces for
+compact operators, and Lomonosov \cite{Lomonosov} for every non-scalar
+operator commuting with a non-zero compact operator. Argyros and Haydon
+\cite{AH} built a space on which every operator is a scalar plus a compact,
+so that every operator on it has a non-trivial invariant subspace. That space
+is not reflexive, and Argyros and Motakis \cite{AM} later constructed a
+reflexive space with the hereditary invariant subspace property: every
+operator on every infinite-dimensional closed subspace of it has a
+non-trivial invariant subspace.
+
+Until very recently the problem was open for every reflexive space, Hilbert
+space included \cite{RR,CP11,CP25}. Cheng, Fang and Jiang put the
+reflexive case plainly \cite[Introduction]{Halmos3}: ``we do not even know if
+there exists a bounded linear operator on a reflexive Banach space that does
+not have a non-trivial invariant subspace.'' In particular the question was
+open for the spaces $L^p$, $1<p<\infty$, which are reflexive.
+On 2 December 2026, Claude (Anthropic) \cite{Anthropic} published a transitive
+operator on $\ell^2$, with a Lean formalisation (theorem
+\texttt{IspMinimal.\allowbreak exists\_no\_\allowbreak invariant\_subspace}).
+That answers the Hilbert-space case in the negative, subject to the usual
+expert scrutiny of a new proof and its formalisation.
+
+\medskip
+\noindent\textbf{Source of the method.}
+\emph{The construction and the architecture of the proof in this paper are
+those of Claude (Anthropic) \cite{Anthropic}}: a tower of nilpotent blocks,
+the multiplier lemma, the step lemma with its two conclusions (``Reach'' and
+``Split''), and the Fibers/Splitting/Limit proof of transitivity. Our
+contribution is to show that none of this needs Hilbert space. We work with
+mass-weighted $\ell^p$-sums, conditional expectations, $L^q$-annihilators and
+Markov's inequality. We prove all finite-dimensional estimates in a norm
+that dominates every $L^p$ operator norm, which yields one operator for all
+$p$. We have not seen the proof of the step lemma in \cite{Anthropic}, only
+its statement. Section~\ref{sec:step} therefore gives a complete proof of our
+own, and nothing below depends on the details or the correctness of the
+arguments in \cite{Anthropic}.
+
+\begin{theorem}\label{thm:main}
+There is a bounded linear operator $T$ on $L^1[0,1]$ with the following
+properties.
+\begin{enumerate}
+\item For every $1\le p\le\infty$, $T$ maps $L^p[0,1]$ into itself and
+$\|T\|_{L^p\to L^p}\le 1$.
+\item For every $1\le p\le\infty$, $T|_{L^p}$ is quasinilpotent:
+$\lim_k\|T^k\|_{L^p\to L^p}^{1/k}=0$.
+\item For every $1<p<\infty$, the only closed subspaces $M\subseteq L^p[0,1]$
+with $TM\subseteq M$ are $\{0\}$ and $L^p[0,1]$.
+\end{enumerate}
+\end{theorem}
+
+The operator in (3) is literally the same for all $p$: the operators on the
+different $L^p$ spaces are restrictions of one operator on $L^1[0,1]$.
+This uses the fact that our tower has finite total mass
+(Section~\ref{sec:tower}). The natural equal-weight tower has infinite mass
+and yields one operator on $L^p(0,\infty)$ for all $p$ instead
+(Remark~\ref{rem:equal}).
+
+\begin{corollary}
+There is a separable, infinite-dimensional, reflexive Banach space that is
+not a Hilbert space and carries a bounded operator with no non-trivial closed
+invariant subspace. Every $L^p[0,1]$ with $1<p<\infty$ and $p\ne2$ is such a
+space, and so is every Banach space isometric to one of them.
+\end{corollary}
+
+\noindent The restriction $p\ne2$ is needed only because $L^2[0,1]$ is a
+Hilbert space. Theorem~\ref{thm:main} does cover $p=2$, but that case is the
+theorem of Claude (Anthropic) \cite{Anthropic}; for it the present paper only
+gives a second proof (Remark~\ref{rem:hilbert}).
+
+\noindent\textbf{Organisation.}
+Section~\ref{sec:notation} fixes notation. Section~\ref{sec:mult} proves the
+multiplier lemma. Section~\ref{sec:step} proves the step lemma, Reach and
+Split, with explicit constants. Section~\ref{sec:tower} builds the tower,
+the measure space and $T$, and proves (1), (2) and the identification with
+$L^p[0,1]$. Section~\ref{sec:proof} proves (3). Section~\ref{sec:remarks}
+discusses $p=1$, $p=\infty$, $\ell^p$ and other variants.
+
+\section{Notation}\label{sec:notation}
+
+All vector spaces are complex. For a finite set $\Omega$ with masses
+$m:\Omega\to(0,\infty)$, we write $\C^{(\Omega,m)}$ for $\C^\Omega$ with the
+norms
+\[
+\|f\|_r=\Big(\sum_{\omega}m(\omega)|f(\omega)|^r\Big)^{1/r}\ (1\le r<\infty),
+\qquad \|f\|_\infty=\max_\omega|f(\omega)|,
+\]
+and the sesquilinear pairing $\ip fg=\sum_\omega m(\omega)f(\omega)\overline{g(\omega)}$.
+We call such a space a \emph{weighted space}. Its total mass is
+$|m|=\sum_\omega m(\omega)$ and its minimal mass is
+$m_{\min}=\min_\omega m(\omega)$. For an operator $A$ on it we write
+$\|A\|_r$ for the operator norm on $(\C^\Omega,\|\cdot\|_r)$ and
+\[
+\Sn{A}=\max(\|A\|_1,\|A\|_\infty)
+\]
+for its \emph{Schur norm}. The Schur norm is an algebra norm
+($\Sn{AB}\le\Sn A\Sn B$), and by the Riesz--Thorin theorem \cite{BL}
+\begin{equation}\label{eq:RT}
+\|A\|_r\le\|A\|_1^{1/r}\|A\|_\infty^{1-1/r}\le\Sn A\qquad(1\le r\le\infty).
+\end{equation}
+Throughout, $q=p/(p-1)$ is the conjugate exponent of $p$, with the conventions $q=\infty$ for $p=1$ and
+$q=1$ for $p=\infty$; statements made ``for every $p\in[1,\infty]$'' include
+these endpoint pairs. By H\"older's
+inequality, $|\ip fg|\le\|f\|_p\|g\|_q$.
+
+\smallskip\noindent\textbf{Elementary comparisons.} On a weighted space,
+for every $r\in[1,\infty]$,
+\begin{equation}\label{eq:compare}
+\|f\|_\infty\le\max(1,m_{\min}^{-1})\,\|f\|_r,\qquad
+\|f\|_r\le\max(1,|m|)\,\|f\|_\infty .
+\end{equation}
+Indeed $m_{\min}\|f\|_\infty^r\le\|f\|_r^r\le|m|\|f\|_\infty^r$, and
+$c^{1/r}\le\max(1,c)$ for $c>0$.
+
+\smallskip\noindent\textbf{Direct sums with slot weights.}
+Let $K=\C^{(\Omega,m)}$ and let $w_0,\dots,w_{D-1}>0$ be \emph{slot weights}.
+Write $K^D=K\otimes\C^D$ for the weighted space on $\Omega\times\{0,\dots,D-1\}$
+with masses $m(\omega)w_j$. An element is $v=(v_0,\dots,v_{D-1})$ with
+$v_j\in K$ the \emph{slot $j$ component}, and
+$\|v\|_r^r=\sum_jw_j\|v_j\|_r^r$, $\ip vw=\sum_jw_j\ip{v_j}{w_j}$. For $Z$ an
+operator on $K$ and $B=(b_{ij})$ a $D\times D$ matrix, let $Z\otimes1$ act by
+$(Z\otimes 1\,v)_j=Zv_j$ and $1\otimes B$ by $(1\otimes B\,v)_i=\sum_jb_{ij}v_j$.
+The following facts are immediate from the definitions (for the $L^1$ norm
+note that the slot weight multiplies both sides).
+\begin{enumerate}
+\item[(N1)] $\Sn{Z\otimes1}=\Sn Z$. A block-diagonal operator
+$Z_0\oplus\dots\oplus Z_{D-1}$ (acting by $v_j\mapsto Z_jv_j$) has Schur norm
+$\max_j\Sn{Z_j}$.
+\item[(N2)] $\|1\otimes B\|_\infty\le\max_i\sum_j|b_{ij}|$ and
+$\|1\otimes B\|_1\le\max_j\sum_iw_i|b_{ij}|/w_j$.
+\end{enumerate}
+
+\smallskip\noindent\textbf{Blocks.} A \emph{block} is a pair $(K,t)$ with $K$ a
+weighted space of dimension $d$ and $t$ an operator on $K$ with a
+\emph{cyclic vector} $e$, meaning that $e,te,\dots,t^{d-1}e$ is a basis of
+$K$, and with $t^d=0$. Then $1,t,\dots,t^{d-1}$ are linearly independent, so
+every element of $\C[t]$ is $\sum_{k<d}c_kt^k$ for unique $c_k$. Put
+\[
+\I(t)=t^2\C[t]=\Big\{\sum_{k=2}^{d-1}c_kt^k\Big\},\qquad
+\Ione(t)=\{A\in\I(t):\Sn A\le1\}.
+\]
+$\Ione(t)$ is compact and convex, and it is invariant under multiplication by
+unimodular scalars. If $d\le2$ then $\I(t)=\{0\}$.
+
+\begin{definition}[The constant $L$]\label{def:L}
+For a block $(K,t)$ of dimension $d$ let
+\[
+L(t)=\max\Big(1,\ \sup\Big\{\sum_{k=2}^{d-1}k|c_k|\ :\ \Sn{\textstyle\sum_{k=2}^{d-1}c_kt^k}\le1\Big\}\Big).
+\]
+This is finite: $(c_k)\mapsto\sum c_kt^k$ is a linear injection of a
+finite-dimensional space, so its inverse is bounded on $\Ione(t)$.
+\end{definition}
+
+We use $L(t)$ in only two ways. Let $A=\sum_{k=2}^{d-1}c_kt^k\in\Ione(t)$.
+\begin{enumerate}
+\item[(L1)] $\sum_k|c_k|\le L(t)$.
+\item[(L2)] If $X,Y$ are elements of a Banach algebra with $\|X\|,\|Y\|\le1$
+and $c(z)=\sum c_kz^k$, then $\|c(X)-c(Y)\|\le L(t)\|X-Y\|$. This follows from
+$X^k-Y^k=\sum_{i<k}X^i(X-Y)Y^{k-1-i}$. The same bound holds for
+$\sum_kc_k(X^{k-j}-Y^{k-j})$, $j=1,2$.
+\end{enumerate}
+
+\section{The multiplier lemma}\label{sec:mult}
+
+\begin{lemma}[Multipliers]\label{lem:mult}
+Let $d\ge1$ and $0<\tau\le1$. There are an integer $D\ge2d+1$ and complex
+numbers $u_0,\dots,u_{D-1}$ with
+\[
+u_0=-1,\qquad u_{D-1}=1,\qquad |u_j|\le\tau\ (0<j<D-1),\qquad
+\prod_{j=0}^{D-1}(1-u_jz)\equiv1\pmod{z^d}.
+\]
+Equivalently, the elementary symmetric functions satisfy $e_k(u)=0$ for
+$1\le k\le d-1$.
+\end{lemma}
+
+\begin{proof}
+Let $M\ge1$ be an integer with $M\ge(2/\tau)^{d-1}$. In $\C[[z]]$ consider the
+binomial series
+\[
+(1-z^2)^{-1/M}=\sum_{k\ge0}c_kz^{2k},\qquad
+c_k=\frac{a(a+1)\cdots(a+k-1)}{k!},\ a=\tfrac1M .
+\]
+Since $0<a\le1$ we have $a+i\le1+i$, hence $0\le c_k\le a\cdot k!/k!=1/M$ for
+$k\ge1$, and $c_0=1$. Let $Q(z)=\sum_{2k<d}c_kz^{2k}$ be the truncation
+modulo $z^d$. The identity $\big((1-z^2)^{-1/M}\big)^M=(1-z^2)^{-1}$ holds
+for formal binomial series, so
+\begin{equation}\label{eq:QM}
+Q(z)^M\equiv(1-z^2)^{-1}\pmod{z^d}.
+\end{equation}
+Let $d'=\deg Q\le d-1$. If $d'=0$ (which happens exactly when $d\le2$) then
+$Q=1$. Otherwise the reversed polynomial
+$z^{d'}Q(1/z)=z^{d'}+\sum_{j=1}^{d'}q_jz^{d'-j}$, where $q_j$ is the
+coefficient of $z^j$ in $Q$, is monic. Let $r_1,\dots,r_{d'}$ be its roots.
+Then $Q(z)=\prod_i(1-r_iz)$.
+
+\emph{Root bound.} Let $\rho=\max_j|q_j|^{1/j}\le\max_{1\le j\le d-1}M^{-1/j}=M^{-1/(d-1)}$.
+If $\rho>0$ and $|r|>2\rho$ then
+$|\sum_jq_jr^{d'-j}|\le\sum_j\rho^j|r|^{d'-j}<|r|^{d'}\sum_{j\ge1}2^{-j}\le|r|^{d'}$,
+so $r$ is not a root. Hence $|r_i|\le2\rho\le2M^{-1/(d-1)}\le\tau$.
+
+\emph{The multipliers.} Take $u_0=-1$, then $M$ copies of each $r_i$, then
+$Z\ge0$ zeros, then $u_{D-1}=1$. Here $D=2+Md'+Z$, and we choose $Z$ so
+that $D\ge2d+1$. This padding is needed in particular when $d\le2$. Zeros
+do not change the product, and by \eqref{eq:QM}
+\[
+\prod_j(1-u_jz)=(1+z)(1-z)\,Q(z)^M\equiv(1-z^2)(1-z^2)^{-1}=1\pmod{z^d}.
+\]
+Finally, $\prod_j(1-u_jz)=\sum_k(-1)^ke_k(u)z^k$.
+\end{proof}
+
+\section{The step lemma}\label{sec:step}
+
+\subsection{Statement}
+For $D\ge3$ and $\lambda\ge1$ define the slot weights
+\begin{equation}\label{eq:weights}
+w^{\lambda,D}_j=\tfrac12\lambda^{-\min(j,D-1-j)},\qquad 0\le j\le D-1 .
+\end{equation}
+Then $w_0=w_{D-1}=\frac12$, every $w_j\le\frac12$, the ratio of neighbouring
+weights lies in $[\lambda^{-1},\lambda]$, and
+\begin{equation}\label{eq:wsum}
+\sum_jw^{\lambda,D}_j\le\tfrac12\Big(2+2\sum_{i\ge1}\lambda^{-i}\Big)=1+\frac1{\lambda-1}\quad(\lambda>1).
+\end{equation}
+For $v\in K^D$ write $V^-v=v_0$ and $V^+v=v_{D-1}$, both in $K$.
+
+\begin{lemma}[Step lemma]\label{lem:step}
+Let $(K,t)$ be a block of dimension $d$ with cyclic vector $e$. Let
+$0<\tau\le\frac12$ with $\Sn t\le1-\tau$, and let $\lambda\ge1$. Let $D$ and
+$u$ be as in Lemma~\ref{lem:mult} and give $K^D$ the slot weights
+$w^{\lambda,D}$. There is an operator $S$ on $K^D$ with the following
+properties.
+\begin{enumerate}
+\item[(0)] $(K^D,S)$ is a block of dimension $dD$, with cyclic vector
+$c=(e,0,\dots,0)$.
+\item[(a)] $\Sn{S-t\otimes1}\le\tau$; in particular $\Sn S\le1$.
+\item[(b)] \textbf{(Reach)} There is $\kappa>0$ such that, for every
+$p\in[1,\infty]$ and all $v,w\in K^D$ with
+\[
+\|v\|_p\le2,\quad\|w\|_q\le2,\quad\|V^-v\|_p\ge\tfrac12,\quad\|V^+w\|_q\ge\tfrac12,
+\]
+there is $A\in\Ione(S)$ with $\operatorname{Re}\ip{Av}{w}\ge\kappa$.
+\item[(c)] \textbf{(Split)} For all $A_-,A_+\in\Ione(t)$,
+\[
+\dist_{\mathrm S}\big(A_-\oplus0\oplus\dots\oplus0\oplus A_+,\ \Ione(S)\big)\le14\lambda^2L(t)\,\tau,
+\]
+where $A_-\oplus0\oplus\dots\oplus0\oplus A_+$ is the block-diagonal operator
+acting by $A_-$ on slot $0$, by $A_+$ on slot $D-1$ and by $0$ on the other
+slots.
+\end{enumerate}
+\end{lemma}
+
+The rest of this section proves Lemma~\ref{lem:step}. Fix the data. Let $\hat d=dD$.
+
+\subsection{The commuting pair $x,y$}
+Let $U=\operatorname{diag}(u_0,\dots,u_{D-1})$ and let $\mathsf H$ be the
+$D\times D$ matrix with $(\mathsf Hv)_j=v_{j-1}$ (and $(\mathsf Hv)_0=0$). On
+$K^D$ put
+\[
+x=t\otimes1,\qquad y=xU+\tau H,\quad\text{where } U=1\otimes U,\ H=1\otimes\mathsf H .
+\]
+Thus $(yv)_j=u_jtv_j+\tau v_{j-1}$. By (N1) and (N2),
+\begin{equation}\label{eq:normsUN}
+\Sn x=\Sn t\le1,\quad\Sn U\le1,\quad\Sn H\le\lambda,\quad\Sn y\le1+\lambda .
+\end{equation}
+For $H$: by (N2), the row sums are at most $1$, and
+$\sum_iw_i|\mathsf H_{ij}|/w_j=w_{j+1}/w_j\le\lambda$.
+Both $U$ and $H$ commute with $x$, so $xy=yx$.
+
+\begin{lemma}\label{lem:yD}
+$y^D=0$.
+\end{lemma}
+
+\begin{proof}
+Let $F_k=\{v:v_j=0\text{ for }j<k\}$, and put $\delta_j=u_jt$, an operator on
+$K$ that we let act on every slot ($\delta_j\otimes1$). For $v\in F_k$ the
+slot $j$ component of $(y-\delta_k)v$ is $(u_j-u_k)tv_j+\tau v_{j-1}$. This
+vanishes for $j<k$ (because $v_j=v_{j-1}=0$) and for $j=k$ (because
+$v_{k-1}=0$). So $(y-\delta_k)F_k\subseteq F_{k+1}$. The operators $y$ and
+$\delta_j\otimes1$ all commute, since they are polynomials in the commuting
+operators $x,U,H$ in which $U$ and $H$ appear only through $y$. Hence
+$\prod_{j=0}^{D-1}(y-\delta_j)$ maps $F_0$ into $F_D=\{0\}$, so it is zero.
+Expanding,
+\[
+0=\prod_j(y-u_jx)=\sum_{k=0}^D(-1)^ke_k(u)\,x^ky^{D-k}=y^D ,
+\]
+because $e_k(u)=0$ for $1\le k\le d-1$ (Lemma~\ref{lem:mult}) and $x^k=0$
+for $k\ge d$.
+\end{proof}
+
+\begin{lemma}[Basis]\label{lem:basis}
+Let $c=(e,0,\dots,0)$. The $\hat d$ vectors $f_{a+db}=x^ay^bc$
+($0\le a<d$, $0\le b<D$) form a basis of $K^D$. Moreover $y^bc$ vanishes in
+slots $>b$ and has slot $b$ component $\tau^be$, and the slot $0$ component
+of $f_{a+db}$ is $(-1)^bt^{a+b}e$.
+\end{lemma}
+
+\begin{proof}
+By induction on $b$: $(y^{b+1}c)_{b+1}=u_{b+1}t(y^bc)_{b+1}+\tau(y^bc)_b=\tau^{b+1}e$,
+and slots $>b+1$ stay zero. On slot $0$, $y$ acts as $u_0t=-t$, and $x$ as $t$.
+For independence, suppose $\sum\beta_{ab}x^ay^bc=0$ with some
+$\beta_{ab}\ne0$, and let $b_0$ be the largest $b$ with some
+$\beta_{ab}\ne0$. The slot $b_0$ component is
+$\tau^{b_0}\sum_a\beta_{ab_0}t^ae=0$. Since $\tau\ne0$ and the $t^ae$ are
+independent, $\beta_{ab_0}=0$ for all $a$, a contradiction. A count of
+dimensions finishes the proof.
+\end{proof}
+
+Let $\mathcal A=\C[X,Y]/(X^d,Y^D)$, which has the monomial basis $X^aY^b$
+($a<d$, $b<D$). Since $x^d=0$, $y^D=0$ and $xy=yx$, the map
+$\varphi:\mathcal A\to K^D$, $g\mapsto g(x,y)c$, is well defined and
+$\C[X,Y]$-linear (with $X,Y$ acting on $K^D$ as $x,y$). By
+Lemma~\ref{lem:basis} it maps a basis to a basis, so
+\begin{equation}\label{eq:iso}
+\varphi\ \text{is an isomorphism of } \C[X,Y]\text{-modules}.
+\end{equation}
+
+\subsection{The operator $S$}
+Define $R$ on the basis by $Rf_{(d-1)+db}=y^{b+1}c$ for $0\le b<D$ (this is
+$f_{d(b+1)}$ for $b<D-1$ and $0$ for $b=D-1$), and $Rf_i=0$ when
+$i\not\equiv d-1\pmod d$. $R$ depends on $t,e,u,\tau,\lambda,D$ but not on
+the parameter $\varepsilon$ below. Put
+\[
+\varepsilon=\frac{\tau}{(2+\lambda)^2(1+\Sn R)},\qquad S=x+\varepsilon R .
+\]
+
+\begin{lemma}\label{lem:S}
+For $0\le i<\hat d-1$, $Sf_i=\omega_if_{i+1}$ with $\omega_i=1$ if
+$i\not\equiv d-1\pmod d$ and $\omega_i=\varepsilon$ if $i\equiv d-1$, and
+$Sf_{\hat d-1}=0$. Consequently $S^{\hat d}=0$, $c=f_0$ is a cyclic vector for $S$, and
+\begin{equation}\label{eq:Sd}
+S^d=\varepsilon y .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $i=a+db$. If $a<d-1$ then $xf_i=f_{i+1}$ and $Rf_i=0$. If $a=d-1$ then
+$xf_i=x^dy^bc=0$ and $\varepsilon Rf_i=\varepsilon y^{b+1}c$, which equals
+$\varepsilon f_{i+1}$ for $b<D-1$ and $0$ for $i=\hat d-1$. So $S$ is a weighted
+shift along $f_0,\dots,f_{\hat d-1}$ with non-zero weights, which gives the first
+two consequences. For \eqref{eq:Sd}, among the $d$ consecutive indices
+$i,\dots,i+d-1$ exactly one is $\equiv d-1\pmod d$. Hence
+$S^df_i=\varepsilon f_{i+d}=\varepsilon x^ay^{b+1}c=\varepsilon yf_i$ when
+$b<D-1$. When $b=D-1$ the chain reaches $f_{m-1}$ and then $0$, so
+$S^df_i=0=\varepsilon x^ay^Dc=\varepsilon yf_i$.
+\end{proof}
+
+This proves (0). For (a): $\Sn{S-x}=\varepsilon\Sn R\le\tau$, and
+$\Sn S\le\Sn t+\tau\le1$.
+
+\subsection{Proof of Split (c)}
+If $d\le2$ then $\Ione(t)=\{0\}$ and there is nothing to prove, since
+$0\in\Ione(S)$. Let $d\ge3$, and write $A_\pm=a_\pm(t)$ with
+$a_\pm(z)=\sum_{k=2}^{d-1}a_{\pm,k}z^k$, the unique representatives of
+degree $<d$. Put
+\[
+\alpha=\tfrac12(a_+-a_-),\quad\beta=\tfrac12(a_++a_-),\quad
+\tilde\alpha(z)=\alpha(z)/z,\quad\tilde\beta(z)=\beta(z)/z^2 .
+\]
+These are polynomials, with $\tilde\alpha\in z\C[z]$. Since $\Ione(t)$ is
+convex and invariant under multiplication by $-1$, both $\alpha(t)$ and
+$\beta(t)$ lie in $\Ione(t)$, so (L1) and (L2) apply to them directly (with
+$\alpha$, $\beta$ in place of $c$). In particular the coefficient sums satisfy
+$\sum_k|\alpha_k|,\sum_k|\beta_k|\le L$, and $\sum_kk|\alpha_k|$ and
+$\sum_kk|\beta_k|$ are at most $L$ as well, where $L=L(t)$. Also
+$\Sn{\alpha(t)},\Sn{\beta(t)}\le1$. Define
+\[
+G(X',Y')=Y'\tilde\alpha(X')+Y'^2\tilde\beta(X').
+\]
+
+\emph{Step 1: $G(x,y)$ is close to the target.} Using $y=xU+\tau H$, the
+fact that $x$ commutes with $U$ and $H$, and
+$y^2=x^2U^2+\tau x(UH+HU)+\tau^2H^2$,
+\[
+G(x,y)=\underbrace{U\alpha(x)+U^2\beta(x)}_{\text{block diagonal}}
++\tau\Big(H\tilde\alpha(x)+(UH+HU)\,(\beta/z)(x)+\tau H^2\tilde\beta(x)\Big).
+\]
+The block-diagonal part acts on slot $j$ by $u_j\alpha(t)+u_j^2\beta(t)$.
+This is $\beta(t)-\alpha(t)=A_-$ for $j=0$ and $\alpha(t)+\beta(t)=A_+$ for
+$j=D-1$, and for $0<j<D-1$ its Schur norm is at most $\tau+\tau^2\le2\tau$.
+So by (N1) the block-diagonal part differs from
+$\Delta:=A_-\oplus0\oplus\dots\oplus0\oplus A_+$ by at most $2\tau$. For the
+rest, $\Sn{\tilde\alpha(x)}\le\sum|\alpha_k|\Sn t^{k-1}\le L$, and similarly
+$\Sn{(\beta/z)(x)},\Sn{\tilde\beta(x)}\le L$. With \eqref{eq:normsUN}
+and $\tau\le1$, the bracket is at most $\lambda L+2\lambda L+\lambda^2L\le4\lambda^2L$.
+Hence
+\[
+\Sn{G(x,y)-\Delta}\le2\tau+4\lambda^2L\tau\le6\lambda^2L\tau .
+\]
+
+\emph{Step 2: replace $x$ by $S$.} The operator $y$ commutes with $x$, and by
+\eqref{eq:Sd} also with $S$. Since $\Sn S,\Sn x\le1$, (L2) gives
+$\Sn{\tilde\alpha(S)-\tilde\alpha(x)}\le L\Sn{S-x}$, and likewise for
+$\tilde\beta$. Therefore
+\[
+\Sn{G(S,y)-G(x,y)}\le(\Sn y+\Sn y^2)\,L\,\varepsilon\Sn R\le(2+\lambda)^2L\varepsilon\Sn R\le L\tau .
+\]
+
+\emph{Step 3: $G(S,y)\in\I(S)$.} By \eqref{eq:Sd},
+$G(S,y)=\varepsilon^{-1}S^d\tilde\alpha(S)+\varepsilon^{-2}S^{2d}\tilde\beta(S)$.
+Since $\tilde\alpha\in z\C[z]$ and $d\ge1$, both terms lie in $S^2\C[S]$.
+
+\emph{Step 4: normalise.} Let $\eta=7\lambda^2L\tau$, so that
+$\Sn{G(S,y)-\Delta}\le\eta$ by Steps 1 and 2. As $\Sn\Delta\le1$ by (N1),
+$\Sn{G(S,y)}\le1+\eta$. Let $C=G(S,y)/\max(1,\Sn{G(S,y)})\in\Ione(S)$. Then
+$\Sn{C-G(S,y)}\le\eta$, so $\Sn{C-\Delta}\le2\eta=14\lambda^2L\tau$.
+\qed
+
+\subsection{Proof of Reach (b)}
+For $0\ne v\in K^D$ write $v=\sum_i\hat v_if_i$ and
+$\ord(v)=\min\{i:\hat v_i\ne0\}$. Let $\mathcal F_k=\operatorname{span}\{f_i:i\ge k\}$.
+
+\begin{lemma}[Slot $0$]\label{lem:slot0}
+If $v_0\ne0$ then $\ord(v)\le d(d-1)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:basis}, the slot $0$ component of $f_{a+db}$ is
+$(-1)^bt^{a+b}e$, which is $0$ when $a+b\ge d$. If $a+b\le d-1$ then
+$a+db\le a+d(d-1-a)=d(d-1)-a(d-1)\le d(d-1)$. So every $f_i$ with
+$i>d(d-1)$ has zero slot $0$ component. If $\ord(v)>d(d-1)$, then $v$ is a
+combination of such $f_i$, and $v_0=0$.
+\end{proof}
+
+\begin{lemma}[Slot $D-1$]\label{lem:slotL}
+Let $W=\{z\in K^D:z_j=0\text{ for }j<D-1\}$. Then
+$W\subseteq\mathcal F_{d(D-1)-(d-1)^2}$.
+\end{lemma}
+
+\begin{proof}
+\emph{(i) $W\subseteq\ker(y-x)$.} For $z\in W$, $(yz)_{D-1}=u_{D-1}tz_{D-1}=tz_{D-1}=(xz)_{D-1}$.
+All other slots of $yz$ and $xz$ vanish, because $N$ moves slot $D-1$ out of
+range.
+
+\emph{(ii) $\dim\ker(y-x)=d$.} By \eqref{eq:iso}, $\ker(y-x)$ corresponds to
+the kernel of multiplication by $Y-X$ on $\mathcal A$. That kernel has
+dimension
+$\dim\mathcal A-\dim(Y-X)\mathcal A=\dim\mathcal A/(Y-X)\mathcal A
+=\dim\C[X,Y]/(X^d,Y^D,Y-X)=\dim\C[X]/(X^{\min(d,D)})=d$, since $D\ge d$.
+
+\emph{(iii) An explicit basis.} Let $g=\sum_{i=0}^{d-1}X^iY^{D-1-i}\in\mathcal A$.
+This is meaningful because $D\ge d$. The sum telescopes:
+$(Y-X)g=Y^D-X^dY^{D-d}=0$ in $\mathcal A$. So $X^ag\in\ker(Y-X)$ for
+$0\le a<d$. These $d$ elements are linearly independent, because the
+monomial $X^aY^{D-1}$ occurs in $X^ag$ with coefficient $1$ and in no
+$X^{a'}g$ with $a'\ne a$. By (ii) they span the kernel. Since $\dim W=d$ and
+(i) holds, $W=\varphi(\operatorname{span}\{X^ag\}_{a<d})$.
+
+\emph{(iv) Orders.} The monomials of $X^ag$ that are non-zero in $\mathcal A$
+are $X^{a+i}Y^{D-1-i}$ with $i\le d-1-a$. They correspond to the $f$-index
+$a+i+d(D-1-i)=d(D-1)+a-i(d-1)$, which is at least $d(D-1)-(d-1)^2$
+(minimum at $a=0$, $i=d-1$).
+\end{proof}
+
+\begin{lemma}[Qualitative reach]\label{lem:qual}
+If $v,w\in K^D$ satisfy $v_0\ne0$ and $w_{D-1}\ne0$, then
+$\ip{S^kv}{w}\ne0$ for some $k\ge2$ with $S^k\ne0$.
+\end{lemma}
+
+\begin{proof}
+Let $i_0=\ord(v)\le d(d-1)$ (Lemma~\ref{lem:slot0}). By Lemma~\ref{lem:S},
+$S^kv=(\text{non-zero})\cdot f_{i_0+k}+(\text{terms in }\mathcal F_{i_0+k+1})$
+for $i_0+k\le \hat d-1$. By triangularity,
+$\operatorname{span}\{S^kv:k\ge2\}=\mathcal F_{i_0+2}$. Since $D\ge2d+1$,
+\[
+d(D-1)-(d-1)^2\ \ge\ d\cdot2d-(d-1)^2=d^2+2d-1\ \ge\ d(d-1)+2\ \ge\ i_0+2,
+\]
+so $W\subseteq\mathcal F_{i_0+2}$ by Lemma~\ref{lem:slotL}. Since
+$d(D-1)-(d-1)^2\le\hat d-1$, the display also gives $i_0+2\le\hat d-1$, so the
+span identity above is used only for indices $i_0+k\le\hat d-1$, where it holds. Choose an atom
+$\omega$ with $w_{D-1}(\omega)\ne0$, and let $z\in W$ be the indicator of
+$(\omega,D-1)$. Then $\ip zw=m(\omega)\tfrac12\overline{w_{D-1}(\omega)}\ne0$.
+Since $z$ is a combination of the $S^kv$ with $k\ge2$, some such $k$ has
+$\ip{S^kv}w\ne0$, and then $S^k\ne0$.
+\end{proof}
+
+\emph{Proof of (b).} Let $\Phi(v,w)=\max_{A\in\Ione(S)}\operatorname{Re}\ip{Av}{w}$.
+The maximum exists because $\Ione(S)$ is compact. Since $\Ione(S)$ is closed
+under multiplication by unimodular scalars,
+$\Phi(v,w)=\max_A|\ip{Av}w|\ge0$. And $\Phi$ is continuous, because
+$|\ip{Av}w-\ip{Av'}{w'}|\le\Sn A(\|v-v'\|_\infty\|w\|_1+\|v'\|_1\|w-w'\|_\infty)$.
+By Lemma~\ref{lem:qual}, $\Phi(v,w)\ge|\ip{S^kv}w|/\Sn{S^k}>0$ whenever
+$v_0\ne0$ and $w_{D-1}\ne0$.
+
+Now we make the bound uniform in $p$. Let $m'_{\min}>0$ be the least mass of
+$K^D$ and $|m|$ the total mass of $K$, and put
+$c_1=\max(1,1/m'_{\min})$ and $c_2=\frac12\min(1,1/|m|)$. Let $p\in[1,\infty]$
+and let $(v,w)$ satisfy the hypotheses of (b). By \eqref{eq:compare},
+applied in $K^D$ with exponents $p$ and $q$ and in $K$ to $v_0$ and
+$w_{D-1}$,
+\[
+(v,w)\in\Sigma:=\Big\{(v,w):\|v\|_\infty,\|w\|_\infty\le2c_1,\ \|v_0\|_\infty\ge c_2,\ \|w_{D-1}\|_\infty\ge c_2\Big\}.
+\]
+$\Sigma$ does not depend on $p$, is closed and bounded in the
+finite-dimensional space $K^D\times K^D$, hence compact, and $\Phi>0$ on
+$\Sigma$. So $\kappa:=\min_\Sigma\Phi>0$ does what (b) requires, for every
+$p\in[1,\infty]$ at once.
+\qed
+
+This completes the proof of Lemma~\ref{lem:step}.
+
+\section{The tower, the measure space and the operator}\label{sec:tower}
+
+\begin{construction}\label{con:tower}
+Let $K_0=\C$ with mass $1$, $T_0=0$, $d_0=1$, $e=1$. This is a block. For
+$k=0,1,2,\dots$, with the block $(K_k,T_k)$ of dimension $d_k$ already
+built and the reach constants $\kappa_1,\dots,\kappa_k$ from earlier steps fixed:
+\begin{enumerate}
+\item Let $\lambda_k=2^{k+1}$.
+\item Choose $\tau_{k+1}>0$ satisfying
+ \begin{enumerate}
+ \item[(C1)] $\tau_{k+1}\le2^{-k-1}$, and $\tau_{k+1}\le\tau_k/2$ if $k\ge1$;
+ \item[(C2)] $\gamma_k:=14\lambda_k^2L(T_k)\tau_{k+1}\le2^{-k-3}\min(1,\kappa_1,\dots,\kappa_k)$;
+ \item[(C3)] $2d_k\tau_{k+1}\le2^{-kd_k}$.
+ \end{enumerate}
+\item Apply Lemma~\ref{lem:step} to $(K_k,T_k)$ with $\tau=\tau_{k+1}$ and
+$\lambda=\lambda_k$. This gives $D_k$, the space
+$K_{k+1}=K_k^{D_k}$ with slot weights $w^{(k)}=w^{\lambda_k,D_k}$, the block
+$(K_{k+1},T_{k+1})$ with $T_{k+1}=S$ and $d_{k+1}=d_kD_k$, and its reach
+constant $\kappa_{k+1}>0$ (the constant $\kappa$ of Lemma~\ref{lem:step}(b)).
+\end{enumerate}
+The hypothesis $\Sn{T_k}\le1-\tau_{k+1}$ of Lemma~\ref{lem:step} holds
+inductively: by (a) and (C1),
+$\Sn{T_k}\le\sum_{1\le i\le k}\tau_i\le\sum_{1\le i\le k}2^{-i}=1-2^{-k}\le1-\tau_{k+1}$.
+\end{construction}
+
+Every choice depends only on earlier data, so there is no circularity. All
+choices are independent of $p$.
+
+\subsection{Coordinates}
+Write $[D]=\{0,\dots,D-1\}$ and $\Omega_N=\prod_{k<N}[D_k]$. Unwinding
+$K_{k+1}=K_k^{D_k}$ identifies $K_N$ with $\C^{(\Omega_N,m_N)}$, where
+$m_N(a)=\prod_{k<N}w^{(k)}_{a_k}$. In particular every atom of $K_N$ has mass
+at most $2^{-N}$. The operator $T_{n}\otimes1$ on $K_N$ ($n\le N$) acts in the
+first $n$ coordinates. Let $J_N:K_N\to K_{N+1}$,
+$J_Nf=f\otimes(\mathbf 1_{\{0\}}+\mathbf 1_{\{D_N-1\}})$, which puts $f$ into
+slots $0$ and $D_N-1$. Since $w^{(N)}_0=w^{(N)}_{D_N-1}=\frac12$, $J_N$ is an
+isometry for every $\|\cdot\|_r$ and preserves the pairing. Moreover
+\begin{equation}\label{eq:Jcommute}
+J_N\,T_n=(T_n\otimes1)\,J_N\qquad(n\le N),
+\end{equation}
+where the left $T_n$ means $T_n\otimes 1$ on $K_N$. For $n<N$ put
+$\Lambda_{n,N}=\prod_{k=n}^{N-1}[D_k]$ and
+$\Pi_{n,N}=\prod_{k=n}^{N-1}\{0,D_k-1\}$, the set of \emph{paths}. Then
+$K_N=\C^{(\Omega_n\times\Lambda_{n,N},\,m_n\otimes w)}$, and each path
+$s\in\Pi_{n,N}$ has weight $\prod_kw^{(k)}_{s_k}=2^{-(N-n)}$. For
+$f\in K_N$ and $s\in\Lambda_{n,N}$ let $V^sf=f(\cdot,s)\in K_n$. Then
+\begin{equation}\label{eq:fiberpair}
+\|f\|_r^r=\sum_{s\in\Lambda_{n,N}}w(s)\|V^sf\|_r^r\ \ge\ \E_{s\in\Pi_{n,N}}\|V^sf\|_r^r,\qquad
+\ip fg=\sum_{s\in\Lambda_{n,N}}w(s)\ip{V^sf}{V^sg},
+\end{equation}
+where $\E_{s\in\Pi}$ is the average over $\Pi$ with uniform weight.
+
+\subsection{The measure space}
+Let $E_N=\prod_{k\ge N}\{0,D_k-1\}$, with $\pi_N$ the product of the fair
+coin measures $\frac12(\delta_0+\delta_{D_k-1})$. Let
+\[
+\Omega=\bigcup_{N\ge0}\Omega_N\times E_N\ \subseteq\ \prod_{k\ge0}[D_k],
+\]
+the set of sequences that eventually stay in the end slots. The sets
+$\Omega_N\times E_N$ increase with $N$. On $\Omega_N\times E_N$ consider
+$\mu_N=m_N\otimes\pi_N$. Since $w^{(N)}_0=w^{(N)}_{D_N-1}=\frac12$, the
+restriction of $\mu_{N+1}$ to $\Omega_N\times E_N$ is $\mu_N$. So
+$\mu(B)=\lim_N\mu_N(B\cap\Omega_N\times E_N)$ is a Borel measure on $\Omega$:
+it is an increasing limit of measures. By \eqref{eq:wsum},
+\[
+\mu(\Omega)=\lim_N|m_N|=\prod_{k\ge0}\sum_jw^{(k)}_j\le\prod_{k\ge0}\Big(1+\frac1{2^{k+1}-1}\Big)\le\prod_k(1+2^{-k})<\infty .
+\]
+For $n\ge0$ the same construction on the tail coordinates gives a measure
+$\mu^{(n)}$ on $\Omega^{(n)}=\{(j_k)_{k\ge n}:\text{eventually in end slots}\}$,
+and $\Omega=\Omega_n\times\Omega^{(n)}$, $\mu=m_n\otimes\mu^{(n)}$. To see
+this, check it on each $\Omega_N\times E_N$, $N\ge n$, where both sides equal
+$m_n\otimes(w^{(n)}\otimes\dots\otimes w^{(N-1)}\otimes\pi_N)$.
+
+We write $X_r=L^r(\Omega,\mu)$ and $\ip FG=\int F\overline G\,d\mu$. For
+$1\le p<\infty$, $X_p^*=X_q$ via this pairing. Let
+$\iota_N:K_N\to X_r$, $(\iota_Nf)(j)=f(j_{<N})\mathbf 1_{E_N}(j_{\ge N})$.
+Then $\iota_N$ is isometric for every $r$, preserves pairings, and satisfies
+$\iota_{N+1}J_N=\iota_N$. We identify $K_N$ with $\iota_N(K_N)$, which gives
+an increasing sequence of subspaces.
+
+\begin{lemma}\label{lem:dense}
+$\bigcup_NK_N$ is dense in $X_r$ for $1\le r<\infty$.
+\end{lemma}
+
+\begin{proof}
+Every $j\in\Omega$ has a least $N$ with $j_{\ge N}\in E_N$, so $\Omega$ is the
+disjoint union of the countably many \emph{pieces} $\{a\}\times E_N$ with
+$N=0$ or $a\in\Omega_N$, $a_{N-1}\notin\{0,D_{N-1}-1\}$. On a piece, $\mu$ is
+$m_N(a)\pi_N$. The indicators of the cylinders
+$\{a\}\times\{s_N,\dots,s_{M-1}\}\times E_M$, with $s_k$ end slots, are
+indicators of atoms of $K_M$. These cylinders and their finite unions form
+an algebra generating the Borel sets of the piece, a Cantor space. In a
+finite measure space, the indicators of an algebra of sets that generates
+the $\sigma$-algebra have dense span in $L^r$, $r<\infty$. Summing over
+pieces, and using $\mu(\Omega)<\infty$, gives the claim.
+\end{proof}
+
+\subsection{The averaging projections $P_N$}
+For $F\in X_1$ define
+\[
+(P_NF)(a,s)=\mathbf 1_{E_N}(s)\int_{E_N}F(a,s')\,d\pi_N(s')\qquad(a\in\Omega_N,\ s\in\Omega^{(N)}).
+\]
+Thus $P_N$ is a cutoff to $\Omega_N\times E_N$ followed by averaging over the
+coordinates $\ge N$ on that set. It is the conditional expectation of the
+finite measure space $(\Omega_N\times E_N,\mu)$, extended by zero; on all of
+$\Omega$ it is not a conditional expectation (for instance
+$P_N\mathbf 1=\mathbf 1_{\Omega_N\times E_N}$). Only the properties in
+Lemma~\ref{lem:PN} are used.
+
+\begin{lemma}\label{lem:PN}
+For every $N$:
+\begin{enumerate}
+\item $P_N$ maps $X_r$ onto $K_N$, fixes $K_N$, and $\|P_N\|_{X_r\to X_r}\le1$ for $1\le r\le\infty$.
+\item $\ip{P_NF}G=\ip F{P_NG}$ for $F\in X_p$, $G\in X_q$.
+\item $P_NP_M=P_MP_N=P_N$ for $N\le M$.
+\item $P_NF\to F$ in $X_r$ as $N\to\infty$, for every $F\in X_r$, $1\le r<\infty$.
+\item In the coordinates of \eqref{eq:fiberpair}, for $n<N$ and $f\in K_N$:
+$P_nf=\E_{s\in\Pi_{n,N}}V^sf$ as an element of $K_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) By Jensen's inequality,
+$|P_NF(a,s)|^r\le\int_{E_N}|F(a,\cdot)|^rd\pi_N$, so
+$\|P_NF\|_r^r\le\int_{\Omega_N\times E_N}|F|^r\,d\mu$, which is at most $\|F\|_r^r$. The case
+$r=\infty$ is similar, and the rest is clear. (2) Both sides equal
+\[
+\sum_{a\in\Omega_N}m_N(a)\Big(\int F(a,\cdot)\,d\pi_N\Big)\overline{\Big(\int G(a,\cdot)\,d\pi_N\Big)}.
+\]
+(3) Let $a\in\Omega_N$ and
+\[
+s=(s_{<M},s_{\ge M})\in E_N=\textstyle\prod_{N\le k<M}\{0,D_k-1\}\times E_M .
+\]
+Then $(a,s_{<M})\in\Omega_M$ and $s_{\ge M}\in E_M$, so
+$(P_MF)(a,s)=\int_{E_M}F(a,s_{<M},s')\,d\pi_M(s')$. Integrating over
+$s\in E_N$ against $\pi_N=(\text{coins on }N\le k<M)\otimes\pi_M$ gives
+$\int_{E_N}F(a,\cdot)\,d\pi_N$, so $P_NP_M=P_N$. Also $P_MP_N=P_N$ because
+$K_N\subseteq K_M$. (4) Given $\delta>0$, take $G\in K_{N_0}$ with
+$\|F-G\|_r\le\delta$ (Lemma~\ref{lem:dense}). For $N\ge N_0$,
+$\|F-P_NF\|_r\le\|F-G\|_r+\|P_N(G-F)\|_r\le2\delta$. (5) For $s'\in E_n$ we have
+$s'_{<N}\in\Pi_{n,N}$ and $s'_{\ge N}\in E_N$, so
+$(\iota_Nf)(a,s')=f(a,s'_{<N})$. The image of $\pi_n$ under
+$s'\mapsto s'_{<N}$ is the uniform measure on $\Pi_{n,N}$.
+\end{proof}
+
+\subsection{The operator}
+For $n\ge0$ let $\hat T_n=T_n\otimes I$ on $X_r=L^r(m_n\otimes\mu^{(n)})$: it
+acts by $T_n$ in the first $n$ coordinates. By Fubini for $r<\infty$, and
+directly (pointwise in the tail coordinates) for $r=\infty$,
+$\|\hat T_n\|_{X_r}\le\|T_n\|_r\le\Sn{T_n}\le1$.
+$\hat T_n$ restricts to $T_n\otimes1$ on each $K_N$, $N\ge n$, and commutes
+with $P_N$ for $N\ge n$, because the two act on disjoint sets of coordinates.
+Writing $\mu=m_{n+1}\otimes\mu^{(n+1)}$ we have
+$\hat T_{n+1}-\hat T_n=(T_{n+1}-T_n\otimes1)\otimes I$, so by (a) and
+\eqref{eq:RT}
+\[
+\|\hat T_{n+1}-\hat T_n\|_{X_r}\le\Sn{T_{n+1}-T_n\otimes1}\le\tau_{n+1}\qquad(1\le r\le\infty).
+\]
+Since $\tau_{k+1}\le\tau_k/2$ by (C1), the series
+converges in operator norm on every $X_r$. We define
+\[
+T=\lim_n\hat T_n,\qquad\|T-\hat T_n\|_{X_r}\le\sum_{k>n}\tau_k\le2\tau_{n+1},\qquad\|T\|_{X_r}\le1 .
+\]
+Since $\mu(\Omega)<\infty$, $X_r\subseteq X_1$ continuously. The limit in
+$X_r$ and the limit in $X_1$ agree on $X_r$, so the operator $T$ on each
+$X_r$ is the restriction of $T$ on $X_1$.
+
+\begin{proposition}[Quasinilpotence]\label{prop:qn}
+$\|T^{d_n}\|_{X_r}\le2^{-nd_n}$ for all $n$ and $r\in[1,\infty]$. Hence
+$T$ is quasinilpotent on every $X_r$.
+\end{proposition}
+
+\begin{proof}
+$\hat T_n^{d_n}=T_n^{d_n}\otimes I=0$. As $\|T\|,\|\hat T_n\|\le1$,
+$\|T^{d_n}\|=\|T^{d_n}-\hat T_n^{d_n}\|\le d_n\|T-\hat T_n\|\le2d_n\tau_{n+1}\le2^{-nd_n}$
+by (C3). So $\|T^{d_n}\|^{1/d_n}\le2^{-n}\to0$. Because
+$\|T^k\|^{1/k}$ converges to the spectral radius, the spectral radius is $0$.
+\end{proof}
+
+\subsection{Identification with $L^p[0,1]$}\label{sec:ident}
+Enumerate the pieces of Lemma~\ref{lem:dense} as $Q_1,Q_2,\dots$, with
+$Q_i=\{a_i\}\times E_{N_i}$ and $c_i=\mu(Q_i)=m_{N_i}(a_i)$, so that
+$\sum_ic_i=\mu(\Omega)$. Let
+$\beta_i:E_{N_i}\to[0,1]$, $s\mapsto\sum_{k\ge N_i}2^{-(k-N_i+1)}\mathbf 1[s_k=D_k-1]$.
+Each $\beta_i$ pushes $\pi_{N_i}$ forward to Lebesgue measure, and is
+injective off the $\pi_{N_i}$-null set of eventually constant sequences. Put
+$\Psi(a_i,s)=\mu(\Omega)^{-1}\big(\sum_{l<i}c_l+c_i\beta_i(s)\big)$. Then
+$\Psi$ is a Borel bijection between conull Borel subsets of $\Omega$ and
+$[0,1]$, and $\Psi_*\mu=\mu(\Omega)\cdot\mathrm{Leb}$. Hence
+$\Theta F=F\circ\Psi^{-1}$ is one linear map on measurable function classes,
+with $\|\Theta F\|_{L^r[0,1]}=\mu(\Omega)^{-1/r}\|F\|_{X_r}$ for every
+$r\in[1,\infty]$. The operator
+\[
+\mathbf T=\Theta\,T\,\Theta^{-1}
+\]
+on $L^1[0,1]$ therefore maps each $L^r[0,1]$ into itself, with the same
+norms and powers as $T$ on $X_r$. A closed subspace $M\subseteq X_r$ is
+$T$-invariant if and only if $\Theta M$ is $\mathbf T$-invariant. The scalar
+$\mu(\Omega)^{-1/r}$ depends on $r$, but it does not affect the conjugated
+operator. This proves parts (1) and (2) of Theorem~\ref{thm:main}. Part (3)
+follows from the next section.
+
+\section{Proof of transitivity}\label{sec:proof}
+
+Fix $1<p<\infty$ and suppose $M\subseteq X_p$ is a closed $T$-invariant
+subspace with $\{0\}\ne M\ne X_p$. Choose $\xi\in M$ with $\|\xi\|_p=1$. By
+the Hahn--Banach theorem and $X_p^*=X_q$, choose $\zeta\in X_q$ with
+$\|\zeta\|_q=1$ and $\ip F\zeta=0$ for all $F\in M$. For every polynomial
+$c$, $c(T)\xi\in M$, so
+\begin{equation}\label{eq:zero}
+\ip{c(T)\xi}\zeta=0 .
+\end{equation}
+We will find $c\in z^2\C[z]$ that violates \eqref{eq:zero}. Put
+\[
+\varepsilon_k=\max\big(\|\xi-P_k\xi\|_p,\ \|\zeta-P_k\zeta\|_q\big),\qquad\bar\varepsilon_k=\sup_{j\ge k}\varepsilon_j .
+\]
+By Lemma~\ref{lem:PN}(4), applied with $r=p$ and with $r=q$ (here we use
+$q<\infty$), $\bar\varepsilon_k\to0$. Fix $n$ with
+$\bar\varepsilon_n\le1/80$, and let $\kappa:=\kappa_{n+1}$. Fix $N\ge n+2$ with
+$\varepsilon_N\le\kappa/8$. Let $v=P_N\xi$ and $w=P_N\zeta$, both in $K_N$,
+and use the fiber coordinates $K_N=\C^{\Omega_{n+1}\times\Lambda_{n+1,N}}$,
+with paths $\Pi=\Pi_{n+1,N}$. For $s\in\Pi$, $V^sv\in K_{n+1}=K_n^{D_n}$, so
+$V^\pm V^sv\in K_n$ are its slot components for $D=D_n$.
+
+\subsection{Fibers}
+
+\begin{lemma}[Fibers]\label{lem:fibers}
+Let $r\in[1,\infty)$, $F\in X_r$ with $\|F\|_r=1$, and
+$\eta:=\sup_{k\ge n}\|F-P_kF\|_r\le1/80$. Let $f=P_NF\in K_N$ and let
+$\sigma\in\{-,+\}$. Then the proportion of paths $s\in\Pi$ with
+\[
+\|V^sf\|_r\le2\quad\text{and}\quad\|V^\sigma V^sf\|_r\ge\tfrac12
+\]
+is at least $1-(16\eta)^r\ge1-\frac15$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\E_{s\in\Pi}V^sf\in K_{n+1}$. By Lemma~\ref{lem:PN}(5),(3),
+$a=P_{n+1}f=P_{n+1}F$. Let $\tilde a\in K_N$ be the embedding of $a$. Then
+$V^s\tilde a=a$ for all $s\in\Pi$, so by \eqref{eq:fiberpair}
+\[
+\E_{s\in\Pi}\|V^sf-a\|_r^r=\E_{s}\|V^s(f-\tilde a)\|_r^r\le\|f-\tilde a\|_r^r
+=\|P_NF-P_{n+1}F\|_r^r\le(2\eta)^r .
+\]
+By Markov's inequality, the proportion of $s$ with $\|V^sf-a\|_r\ge\theta:=\frac18$
+is at most $(2\eta/\theta)^r=(16\eta)^r\le5^{-r}\le\frac15$. Now consider $a$
+itself. $\|a\|_r=\|P_{n+1}F\|_r\le1$. Let $b=P_nF\in K_n$, whose embedding
+in $K_{n+1}$ is $(b,0,\dots,0,b)$. Its distance to $a$ is
+$\|P_{n+1}F-P_nF\|_r\le2\eta$. Since
+$\|V^\sigma g\|_r\le w_0^{-1/r}\|g\|_r\le2\|g\|_r$ for $g\in K_{n+1}$, we
+get $\|V^\sigma a-b\|_r\le4\eta$, and $\|b\|_r\ge1-\eta$. Hence
+$\|V^\sigma a\|_r\ge1-5\eta$. For $s$ with $\|V^sf-a\|_r<\theta$:
+$\|V^sf\|_r\le1+\theta\le2$, and
+$\|V^\sigma V^sf\|_r\ge1-5\eta-2\theta\ge1-\frac1{16}-\frac14>\frac12$.
+\end{proof}
+
+Apply Lemma~\ref{lem:fibers} to $F=\xi$, $r=p$, $\sigma=-$, and to
+$F=\zeta$, $r=q$, $\sigma=+$. Here $\eta\le\bar\varepsilon_n\le1/80$. Let
+$\mathcal G\subseteq\Pi$ be the set of paths that are good for both. Then
+$|\mathcal G|/|\Pi|\ge1-\frac15-\frac15=\frac35$. For $s\in\mathcal G$, the
+pair $(V^sv,V^sw)$ satisfies the hypotheses of Reach (b) for the block
+$(K_{n+1},T_{n+1})$, which was produced by Lemma~\ref{lem:step} from
+$(K_n,T_n)$. So there is $A_s\in\Ione(T_{n+1})$ with
+$\operatorname{Re}\ip{A_sV^sv}{V^sw}\ge\kappa$. For $s\in\Pi\setminus\mathcal G$
+put $A_s=0\in\Ione(T_{n+1})$.
+
+Define $B$ on $K_N$ by $(Bf)(\cdot,s)=A_sV^sf$ for $s\in\Pi$ and
+$(Bf)(\cdot,s)=0$ for $s\in\Lambda_{n+1,N}\setminus\Pi$. By
+\eqref{eq:fiberpair} and the path weight $2^{-(N-n-1)}$,
+\begin{equation}\label{eq:Bpair}
+\operatorname{Re}\ip{Bv}w=\E_{s\in\Pi}\operatorname{Re}\ip{A_sV^sv}{V^sw}\ge\tfrac35\kappa\ge\tfrac12\kappa .
+\end{equation}
+
+\subsection{Splitting}
+
+\begin{lemma}[Splitting]\label{lem:splitting}
+$\dist_{\mathrm S}(B,\Ione(T_N))\le\sum_{k=n+1}^{N-1}\gamma_k\le\kappa/8$,
+with $\gamma_k$ as in (C2).
+\end{lemma}
+
+\begin{proof}
+For $n+1\le k\le N$ and $s\in\Pi_{k,N}$ define operators $B^{(k)}_s$ on
+$K_k$ recursively: $B^{(n+1)}_s=A_s$, and, for the decomposition
+$K_{k+1}=K_k^{D_k}$ in the $k$-th coordinate,
+\[
+B^{(k+1)}_{s'}=B^{(k)}_{(0,s')}\oplus0\oplus\dots\oplus0\oplus B^{(k)}_{(D_k-1,s')}\qquad(s'\in\Pi_{k+1,N}).
+\]
+Unwinding the recursion, $B^{(N)}$ (indexed by the empty path) acts on the
+fiber of each $s\in\Pi$ by $A_s$ and is zero on non-paths. So $B^{(N)}=B$.
+We show by induction that
+$\dist_{\mathrm S}(B^{(k)}_s,\Ione(T_k))\le\sum_{i=n+1}^{k-1}\gamma_i=:\Gamma_k$.
+For $k=n+1$ this is clear. Suppose it holds at $k$, and pick
+$C_\pm\in\Ione(T_k)$ within $\Gamma_k$ of $B^{(k)}_{(0,s')}$ and
+$B^{(k)}_{(D_k-1,s')}$. By (N1), $B^{(k+1)}_{s'}$ is within $\Gamma_k$ of
+$C_-\oplus0\oplus\dots\oplus0\oplus C_+$. By Split (c) for the step from
+$T_k$ to $T_{k+1}$ (with $\lambda=\lambda_k$ and $\tau=\tau_{k+1}$), the
+latter is within $14\lambda_k^2L(T_k)\tau_{k+1}=\gamma_k$ of $\Ione(T_{k+1})$.
+Finally, by (C2), for $k\ge n+1$ we have
+$\gamma_k\le2^{-k-3}\min_{i\le k}\kappa_i\le2^{-k-3}\kappa_{n+1}$, so
+$\sum_{k\ge n+1}\gamma_k\le2^{-n-3}\kappa\le\kappa/8$.
+\end{proof}
+
+\subsection{Limit}
+By Lemma~\ref{lem:splitting} there is $C\in\Ione(T_N)$ with
+$\Sn{C-B}\le\kappa/8$. Write $C=c(T_N)$ with $c(z)=\sum_{k=2}^{d_N-1}c_kz^k$.
+Since $\|v\|_p,\|w\|_q\le1$, \eqref{eq:RT} and \eqref{eq:Bpair} give
+\begin{equation}\label{eq:Cpair}
+\operatorname{Re}\ip{Cv}w\ge\tfrac12\kappa-\tfrac18\kappa=\tfrac38\kappa .
+\end{equation}
+Now split
+\[
+\ip{c(T)\xi}\zeta=\ip{c(\hat T_N)P_N\xi}\zeta+\ip{c(\hat T_N)(\xi-P_N\xi)}\zeta+\ip{(c(T)-c(\hat T_N))\xi}\zeta .
+\]
+\emph{First term.} $c(\hat T_N)P_N\xi=Cv\in K_N$, and $P_N$ fixes $K_N$. By
+Lemma~\ref{lem:PN}(2) the first term is
+$\ip{P_NCv}\zeta=\ip{Cv}{P_N\zeta}=\ip{Cv}w$.
+\emph{Second term.} $\|c(\hat T_N)\|_{X_p}=\|C\otimes I\|_{X_p}\le\Sn C\le1$,
+so its modulus is at most $\varepsilon_N\le\kappa/8$.
+\emph{Third term.} By (L2) in the algebra of operators on $X_p$, with
+$\|T\|,\|\hat T_N\|\le1$, its modulus is at most
+$L(T_N)\|T-\hat T_N\|_{X_p}\le2L(T_N)\tau_{N+1}\le\gamma_N/7\le\kappa/8$, using
+(C2) and $\lambda_N\ge1$.
+
+Altogether, by \eqref{eq:Cpair},
+\[
+\operatorname{Re}\ip{c(T)\xi}\zeta\ge\tfrac38\kappa-\tfrac18\kappa-\tfrac18\kappa=\tfrac18\kappa>0,
+\]
+which contradicts \eqref{eq:zero}. Hence $T$ has no non-trivial closed
+invariant subspace in $X_p$. By Section~\ref{sec:ident}, the same holds for
+$\mathbf T$ on $L^p[0,1]$. This proves Theorem~\ref{thm:main}.
+\qed
+
+\begin{remark}[Where Hilbert space was used, and what replaced it]
+The proof never uses an inner product on $X_p$. The orthogonal sums of
+\cite{Anthropic} become $\ell^p$-sums with slot weights. The embedding uses
+no $\sqrt2$, because the end slots carry mass $\frac12$ each. Orthogonal
+projections become the averaging projections $P_N$ (a cutoff to
+$\Omega_N\times E_N$ followed by averaging on that set, so not a plain
+conditional expectation on $\Omega$), which are contractive on every $X_r$
+and self-adjoint for the $X_p$--$X_q$ pairing. Chebyshev's
+inequality becomes Markov's inequality for $p$-th and $q$-th moments
+(Lemma~\ref{lem:fibers}), which needs no Pythagoras. Orthogonal complements
+become annihilators in $X_q$. Operator norms of finite blocks are
+controlled by the Schur norm through \eqref{eq:RT}, which makes all
+constants, and hence the operator, independent of $p$.
+\end{remark}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[$p=\infty$]
+On $L^\infty[0,1]$ every operator has a non-trivial closed invariant
+subspace: the space is non-separable, so the closed span of the orbit of any
+non-zero vector is a proper, closed, invariant subspace. In particular this
+applies to $\mathbf T$.
+\end{remark}
+
+\begin{remark}[$p=1$]
+$\mathbf T$ is a quasinilpotent contraction on $L^1[0,1]$, but the proof of
+(3) does not apply there. It uses $\zeta\in X_q$ with
+$\|\zeta-P_k\zeta\|_q\to0$: this norm convergence is what the Fibers estimate
+on the dual side needs (Lemma~\ref{lem:fibers} with $r=q$). The Limit step
+does not need it: its first term uses only the exact identity
+$\ip{Cv}{P_N\zeta}=\ip{P_NCv}\zeta$, and its second term only the primal error
+$\|\xi-P_N\xi\|_p$. For $q=\infty$ the convergence fails, because
+$\bigcup_NK_N$ is not norm-dense in $L^\infty$. Operators without
+non-trivial invariant subspaces on $\ell^1$ are due to Read \cite{Read85}, and
+by a theorem of Cheng, Fang and Jiang \cite[Theorem~1.8]{Halmos3}, which rests
+on Read's work, $L^1[0,1]$ itself carries an operator with no non-trivial
+closed invariant subspace. Whether $\mathbf T$ itself is transitive on
+$L^1[0,1]$ remains unknown to us.
+\end{remark}
+
+\begin{remark}[The adjoint]
+For $1<p<\infty$, $L^p[0,1]$ is reflexive, so every weak$^*$-closed subspace of
+$(L^p)^*=L^q$ is norm-closed and conversely, and
+$\Lat(T^*)=\{M^\perp:M\in\Lat(T)\}$. So the Banach-space adjoint of
+$\mathbf T|_{L^p}$, an operator on $L^q[0,1]$, is also transitive, for
+every $1<p<\infty$.
+\end{remark}
+
+\begin{remark}[Equal weights and $L^p(0,\infty)$]\label{rem:equal}
+If every slot gets weight $\frac12$ (that is, $\lambda_m=1$, so the
+neighbour ratio of \eqref{eq:weights} is $1$), the whole proof goes through
+verbatim with $\lambda=1$ in all constants. The measure $\mu$ is then
+$\sigma$-finite with $\mu(\Omega)=\prod_kD_k/2=\infty$, and $\Omega$ is a
+countable union of pieces of finite measure. The same argument gives one
+operator on $L^p(0,\infty)$ that is transitive for every $1<p<\infty$. For
+each fixed $p$ it transfers to $L^p[0,1]$, but only through an isometry
+$f\mapsto(f\circ\phi)\,(\phi')^{1/p}$ that depends on $p$. So with equal
+weights, ``one operator for all $p$'' holds on $L^p(0,\infty)$ but not, in
+that form, on $L^p[0,1]$. The geometric slot weights \eqref{eq:weights} make
+the total mass finite. This works because the Split constant degrades only
+through $\Sn H\le\lambda$, and $\lambda_k$ is fixed before $\tau_{k+1}$ is
+chosen.
+\end{remark}
+
+\begin{remark}[The Hilbert case]\label{rem:hilbert}
+For $p=2$, $L^2[0,1]$ is isometric to $\ell^2$, so the argument above gives
+a self-contained proof of the theorem of \cite{Anthropic}. Our step lemma
+(Section~\ref{sec:step}) is our own reconstruction from the statement
+recorded for \cite{Anthropic}. The step lemma of \cite{Anthropic} (Lemma~3.2
+in its numbering of the formal development) assumes only a block $(K,t)$
+with $\|t\|+\tau\le1$ and concludes $D\ge3$; the construction we follow
+appears in its \emph{proof}, not in its hypotheses: a perturbation
+$S=x+\varepsilon R$ of $x=t\otimes1$, a commuting
+$y=\operatorname{diag}(u_jt)+\tau\cdot\mathrm{shift}$ with $y^D=0$, and
+multipliers from its Lemma~3.1 with $D\ge2d+1$.
+Our Reach argument needs only $D\ge2d-2+3/d$. Because Section~\ref{sec:step} carries the
+whole Hilbert-space result as well, it deserves an independent check.
+\end{remark}
+
+\begin{remark}[What remains open]
+\begin{enumerate}
+\item \emph{$\ell^p$, $p\ne2$.} The tower halves every atom, so the
+underlying measure is atomless and the space is $L^p$, not $\ell^p$. For
+$p\ne2$, $\ell^p$ and $L^p$ are not isomorphic. Keeping atoms would need
+asymmetric embeddings $b\mapsto\alpha_n[b]_0+\beta_n[b]_{D-1}$. Then
+$\|V^+\|\sim\beta_n^{-1}$ blows up in the Fibers step, so a new idea is
+needed. Whether $\ell^p$, $1<p<\infty$, $p\ne2$, carries a transitive
+operator is, as far as we know, open.
+\item \emph{Real scalars.} Lemma~\ref{lem:mult} uses complex roots, and the
+real case is not covered.
+\item \emph{Other reflexive spaces}, for example general uniformly convex or
+reflexive spaces with an unconditional basis, and \emph{the invariant subset
+problem} on $L^p$. Our $T$ is a contraction, and $T^k\to0$ in norm, so every
+orbit is bounded and tends to $0$. The method therefore says nothing about
+invariant closed subsets.
+\end{enumerate}
+\end{remark}
+
+\subsection*{Acknowledgements}
+The method is that of Claude (Anthropic) \cite{Anthropic}, which we follow
+closely. Any error in the adaptation is ours. The adaptation, the proofs and
+the numerical checks were developed with the assistance of AI models (Claude,
+Anthropic; Codex, OpenAI), and the manuscript was checked by three independent
+AI-assisted referee reads; the author has reviewed the final text and takes
+responsibility for it.
+
+\begin{thebibliography}{99}
+
+\bibitem{Anthropic} Claude (Anthropic), \emph{A counterexample to the invariant subspace problem on $\ell^2$}, 2 December 2026 (paper and Lean~4 formalisation; research artifact, repository \texttt{anthropics/formal-math}), \url{https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces}; paper: \url{https://github.com/anthropics/formal-math/blob/main/isp-hilbert-spaces/paper.pdf}; Lean theorem \texttt{IspMinimal.\allowbreak exists\_no\_\allowbreak invariant\_subspace}.
+
+\bibitem{AH} S.~A. Argyros and R.~G. Haydon, \emph{A hereditarily indecomposable $\mathcal L_\infty$-space that solves the scalar-plus-compact problem}, Acta Math. \textbf{206} (2011), 1--54.
+
+\bibitem{AM} S.~A. Argyros and P.~Motakis, \emph{A reflexive hereditarily indecomposable space with the hereditary invariant subspace property}, Proc. London Math. Soc. (3) \textbf{108} (2014), no.~6, 1381--1416; arXiv:1111.3603.
+
+\bibitem{AS} N.~Aronszajn and K.~T. Smith, \emph{Invariant subspaces of completely continuous operators}, Ann. of Math. (2) \textbf{60} (1954), 345--350.
+
+\bibitem{BL} J.~Bergh and J.~L\"ofstr\"om, \emph{Interpolation Spaces. An Introduction}, Springer, 1976.
+
+\bibitem{CP11} I.~Chalendar and J.~R. Partington, \emph{Modern Approaches to the Invariant-Subspace Problem}, Cambridge Tracts in Math. 188, Cambridge Univ. Press, 2011.
+
+\bibitem{CP25} I.~Chalendar and J.~R. Partington, \emph{Recent perspectives on the invariant subspace problem}, arXiv:2507.21834v2, October 2026.
+
+\bibitem{Enflo} P.~Enflo, \emph{On the invariant subspace problem for Banach spaces}, Acta Math. \textbf{158} (1987), no.~3--4, 213--313.
+
+\bibitem{GR} S.~Grivaux and M.~Roginskaya, \emph{A general approach to Read's type constructions of operators without non-trivial invariant closed subspaces}, Proc. London Math. Soc. (3) \textbf{109} (2014), no.~3, 596--652; arXiv:1301.6143.
+
+\bibitem{Halmos3} L.~Cheng, J.~Fang and C.~Jiang, \emph{On the third problem of Halmos on Banach spaces}, arXiv:2203.14670.
+
+\bibitem{Lomonosov} V.~I. Lomonosov, \emph{Invariant subspaces of the family of operators that commute with a completely continuous operator}, Funct. Anal. Appl. \textbf{7} (1973), 213--214.
+
+\bibitem{RR} H.~Radjavi and P.~Rosenthal, \emph{Invariant Subspaces}, 2nd ed., Dover, 2003.
+
+\bibitem{Read84} C.~J. Read, \emph{A solution to the invariant subspace problem}, Bull. London Math. Soc. \textbf{16} (1984), 337--401.
+
+\bibitem{Read85} C.~J. Read, \emph{A solution to the invariant subspace problem on the space $\ell_1$}, Bull. London Math. Soc. \textbf{17} (1985), 305--317.
+
+\bibitem{Read89} C.~J. Read, \emph{The invariant subspace problem on some Banach spaces with separable dual}, Proc. London Math. Soc. (3) \textbf{58} (1989), 583--607.
+
+\end{thebibliography}
+
+\end{document}
