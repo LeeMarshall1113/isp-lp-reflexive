@@ -29,7 +29,7 @@
 
 \author{Lee Marshall}
 
-\date{2 December 2026 (v1); v2, 2 December 2026; v2.1, 2 December 2026}
+\date{2 December 2026 (v1); v2, 2 December 2026; v2.1, 2 December 2026; v3, draft}
 
 
 
@@ -159,6 +159,17 @@ $h=2$ this answers Halmos's $T^2$ question negatively
 (Corollary~\ref{cor:T2}). The parity behind this is already present in
 the construction of \cite{Anthropic} (Remark~\ref{rem:anthropicT2}).
 
+\noindent Section~\ref{sec:ri-infinite} treats infinite measure. The
+equal-weight version of the construction (Remark~\ref{rem:equal}), with
+the same schedule, gives one operator that is a transitive quasinilpotent
+contraction on every separable rearrangement-invariant space on
+$[0,\infty)$, including $L^p\cap L^q$, $L^p+L^q$ and the Lorentz and
+Orlicz spaces there (Theorem~\ref{thm:ri-infinite}). More generally the
+tower operator is transitive on any separable order-continuous Banach
+function space over an atomless $\sigma$-finite measure on which the
+positive matrices of the tower act with a uniform bound
+(Theorem~\ref{thm:bfs-tower}).
+
 \noindent The restriction $p\ne2$ is needed only because $L^2[0,1]$ is a
 Hilbert space. Theorem~\ref{thm:main} does cover $p=2$, but that case is the
 theorem of Claude (Anthropic) \cite{Anthropic}; for it the present paper only
@@ -171,7 +182,9 @@ Split, with explicit constants. Section~\ref{sec:tower} builds the tower,
 the measure space and $T$, and proves (1), (2) and the identification with
 $L^p[0,1]$. Section~\ref{sec:proof} proves (3). Section~\ref{sec:ri} proves
 the extension to rearrangement-invariant spaces. Section~\ref{sec:T2}
-treats Halmos's $T^2$ question. Section~\ref{sec:remarks}
+treats Halmos's $T^2$ question. Section~\ref{sec:ri-infinite} treats
+infinite measure and general order-continuous function spaces.
+Section~\ref{sec:remarks}
 discusses $p=1$, $p=\infty$, $\ell^p$ and other variants.
 
 \section{Notation}\label{sec:notation}
@@ -1472,6 +1485,621 @@ different multiplier count and realisation of the limit, and we have not
 checked whether it carries the same grading.
 \end{remark}
 
+\section{Infinite measure and order-continuous function spaces}
+\label{sec:ri-infinite}
+
+We use a Banach function space in the following sense. It is a complex
+Banach lattice ideal of measurable function classes. Indicators of sets
+of finite measure belong to the space, and for each such set $E$ there
+is a finite constant $b_E$ with
+\[
+ \int_E |f|\,d\mu\le b_E\|f\|_X.
+\]
+We impose no Fatou property. The associate space $X'$ has norm
+\[
+ \|g\|_{X'}=\sup_{\|f\|_X\le1}\int |fg|\,d\mu.
+\]
+Order continuity means that $\|f\mathbf1_{E_i}\|_X\to0$ whenever $f\in X$
+and $E_i\downarrow\varnothing$ modulo null sets. This implies the dominated
+convergence property for sequences in $X$: if $|f_i|\le h\in X$ and
+$f_i\to0$ a.e., apply order continuity to the decreasing sets
+$\{\sup_{i\ge k}|f_i|>\epsilon h\}$ and then let $\epsilon\downarrow0$.
+
+A \emph{rearrangement-invariant} Banach function space on $[0,\infty)$
+with Lebesgue measure is a Banach function space $X$ such that, if
+$f\in X$ and $|g|$ has the same distribution function as $|f|$, then
+$g\in X$ and $\|g\|_X=\|f\|_X$. In particular
+$\|u\|_X=\|u^*\|_X$, where $u^*$ is the decreasing rearrangement of $|u|$.
+
+\begin{theorem}[One operator on the half-line]\label{thm:ri-infinite}
+Use the equal-weight variant of Construction~\ref{con:tower} in
+Remark~\ref{rem:equal}, with $\lambda_k=1$ and (C1)--(C3) unchanged.
+Transport its limit to $[0,\infty)$ by the measure-preserving map
+specified below. This gives a single operator $\mathbf T$ on
+$L^1+L^\infty$. For every separable rearrangement-invariant Banach
+function space $X$ on $[0,\infty)$, $\mathbf T$ maps $X$ into itself,
+is a quasinilpotent contraction on $X$, and is transitive on $X$.
+In particular this holds on $L^p(0,\infty)$ for $1\le p<\infty$.
+\end{theorem}
+
+\begin{theorem}[Order-continuous function spaces]\label{thm:bfs-tower}
+Let $(S,\nu)$ be a nonzero atomless $\sigma$-finite measure space and
+let $X$ be a separable order-continuous Banach function space on it.
+Use the equal-weight tower when $\nu(S)=\infty$ and
+Construction~\ref{con:tower} with $\lambda_k=2^{k+1}$ when
+$\nu(S)<\infty$. Transport $X$ to the tower by a measure-algebra
+identification, allowing a single constant rescaling of measure in
+the finite case. Suppose that in this identification there is a
+constant $C_X$ such that for every $n$ and every linear map $A$ of $K_n$,
+\begin{equation}\label{eq:bfs-prefix}
+ \|A\otimes I\|_{X\to X}\le C_X\Sn A .
+\end{equation}
+Then the transported tower limit is bounded, quasinilpotent and
+transitive on $X$. It is sufficient to assume
+\eqref{eq:bfs-prefix} for all positive prefix matrices. No separate
+bound on the averaging projections or global embedding hypothesis
+on either $X$ or $X'$ is necessary.
+\end{theorem}
+
+The operator in Theorem~\ref{thm:bfs-tower} is the tower operator
+transported by the chosen identification, so it may depend on $X$.
+Theorem~\ref{thm:ri-infinite} gives one operator for the whole
+rearrangement-invariant class on the half-line.
+
+\subsection{The operator and the order of construction}
+
+We retain the masses, coordinates, and notation of
+Section~\ref{sec:tower}, and write $H_n=\Omega_n\times E_n$ and
+$h_n=\mu(H_n)=|m_n|$. In the equal-weight case
+$h_n=\prod_{k<n}(D_k/2)\ge(3/2)^n$. The measures on the $H_n$ are
+compatible because each end slot has weight $1/2$. Their increasing
+union defines $\mu$, and the factorization
+$\mu=m_n\otimes\mu^{(n)}$ follows by checking on each $H_M$, $M\ge n$.
+All $H_n$ have finite mass, and $h_0=1$. The equations
+\eqref{eq:Jcommute} and \eqref{eq:fiberpair} hold for both choices
+of weights.
+
+The blocks $(K_{k+1},T_{k+1})$ are produced from $(K_k,T_k)$ by
+Lemma~\ref{lem:step} exactly as in Construction~\ref{con:tower},
+starting from $T_0=0$ on the mass-one block; only $\lambda_k$ differs
+between the two cases. The conclusions hold for every choice allowed
+by that construction.
+
+For clarity, let $\rho_j=\kappa_j$ be exactly the minimum in the
+proof of Lemma~\ref{lem:step}(b) for the block $K_j$:
+\begin{equation}\label{eq:infinite-Sigma}
+ \begin{split}
+ \Sigma_j=\{(v,w):\;&\|v\|_\infty,\|w\|_\infty\le 2c_{1,j},\\
+                &\|V^-v\|_\infty,\|V^+w\|_\infty\ge c_{2,j}\},\\
+ c_{1,j}&=\max(1,1/\min_{a\in\Omega_j}m_j(a)),\qquad
+ c_{2,j}=\tfrac12\min(1,1/h_{j-1}),\\
+ \rho_j&=\min_{(v,w)\in\Sigma_j}\,
+           \max_{A\in\Ione(T_j)}\operatorname{Re}\ip{Av}w
+ \qquad(j\ge1).
+ \end{split}
+\end{equation}
+This is positive by Lemma~\ref{lem:qual} and compactness, as in
+Lemma~\ref{lem:step}(b). At stage $j$, build $K_j,T_j$ using
+$\tau_j$, and then fix $\rho_j$. All the Split budgets charged to
+$\rho_j$ are imposed on steps $k\to k+1$ with $k\ge j$. Thus (C2)
+uses only already fixed numbers and gives
+\begin{equation}\label{eq:infinite-budget}
+ \gamma_k=14\lambda_k^2L(T_k)\tau_{k+1}
+ \le2^{-k-3}\min(1,\rho_1,\ldots,\rho_k),
+ \qquad
+ \sum_{k\ge j}\gamma_k\le 2^{-j-2}\rho_j .
+\end{equation}
+The budget for $\tau_j$ itself uses only the preceding reach constants.
+The proof below selects $j$ for its witnesses and only then selects
+$N>j$ using the already fixed $\rho_j$. Neither selection changes any
+of the operator's parameters.
+
+Write $L^1+L^\infty$ with the infimum norm, and $L^1\cap L^\infty$
+with the maximum norm. Fubini bounds $A\otimes I$ by $\Sn A$ on
+$L^1$ and $L^\infty$, hence on both the sum and the intersection.
+Here and below the two endpoint actions agree on the intersection,
+as both are given by the same finite matrix formula on each fiber.
+By Lemma~\ref{lem:step}(a) and (C1),
+\[
+ T=\lim_n\hat T_n,\qquad \hat T_n=T_n\otimes I,\qquad
+ \|T-\hat T_n\|\le2\tau_{n+1},\qquad \|T\|\le1
+\]
+on the sum, the intersection and on each $L^r$, $1\le r\le\infty$.
+On each $L^r$ the estimate follows from \eqref{eq:RT} and Fubini.
+The limits agree wherever their domains overlap, since norm
+convergence in each of these spaces implies local convergence
+in measure. The telescoping proof of Proposition~\ref{prop:qn}
+applies on each of these spaces using $\hat T_n^{d_n}=0$ and (C3).
+
+\subsection{The projections and the local integrability bounds}
+
+We record the extension of Lemmas~\ref{lem:dense} and~\ref{lem:PN}.
+Every piece $\{a\}\times E_n$ of Lemma~\ref{lem:dense} has finite
+mass. Its finite-coordinate cylinders generate its measure algebra
+and approximate measurable sets in measure. The union of these
+pieces is countable. Thus finite unions of pieces and then their
+cylinders approximate every finite-measure set in the metric
+$\mu(A\mathbin{\triangle}B)$. Inside $H_L$, the approximating cylinders
+can be taken inside $H_L$ and at levels $M\ge L$. It follows by
+truncation and order continuity that $\bigcup_n K_n$ is dense in any
+order-continuous Banach function space on the tower. Indeed,
+bounded functions supported in some $H_L$ are dense by order
+continuity. On $H_L$, indicators that converge in measure converge
+in $X$, by the a.e.-convergent subsequence criterion and dominated
+convergence with dominator $\mathbf1_{H_L}$. Approximation by simple
+functions now gives the assertion. This also proves
+Lemma~\ref{lem:dense} for $L^r$, $r<\infty$, on the infinite tower.
+
+The formula of Lemma~\ref{lem:PN} defines $P_n$ for every locally
+integrable function, where local integrability here means
+integrability on each $H_L$. It is a contraction on $L^1$ and
+$L^\infty$, fixes $K_n$, satisfies $P_nP_M=P_MP_n=P_n$ for $M\ge n$,
+and has the pairing identity of Lemma~\ref{lem:PN}(2) for any two
+locally integrable inputs. In that identity each integrand has one
+bounded factor supported on $H_n$, and the two integrals reduce to
+the same finite sum of products of averages. For $n\ge m$ one has
+\begin{equation}\label{eq:local-commute}
+ P_n(\mathbf1_{H_m}h)=\mathbf1_{H_m}P_nh,\qquad
+ \|\mathbf1_{H_m}(P_nh-h)\|_1\longrightarrow0.
+\end{equation}
+The commutation follows because $H_m$ is a union of cells of the
+partition of $H_n$ defining $P_n$. The convergence is
+Lemma~\ref{lem:PN}(4) with $r=1$, applied to $\mathbf1_{H_m}h$;
+its proof uses $L^1$ density and contractivity. The path average
+formula in Lemma~\ref{lem:PN}(5) is unchanged.
+
+Now suppose \eqref{eq:bfs-prefix} holds and put $C=\max(1,C_X)$.
+If the bound is assumed for positive matrices, it also holds for
+complex matrices: the entrywise modulus $|A|$ satisfies
+$| (A\otimes I)f|\le (|A|\otimes I)|f|$ and $\Sn{|A|}=\Sn A$ by the
+weighted column and row sum formulas. We derive the analogues
+of Lemma~\ref{lem:ri-tower} needed below.
+
+For $M>n$, on $K_M$ average over the fair paths $\Pi_{n,M}$ for
+each fixed prefix in $\Omega_n$, repeat the answer on those same
+paths, and set the other slots to zero. This matrix is a positive
+Schur contraction, by the equal weights of the paths. Its
+amplification, denoted here by $R_{n,M}$, maps functions supported on $H_n$ to functions supported on $H_n$
+and is an $L^1(H_n)$ contraction on them; only such inputs are used.
+For a function supported on $H_n$ and depending on finitely many
+coordinates there, $R_{n,M}f=P_nf$ once $M$ includes those coordinates.
+Density of the cylinders and contractivity yield
+$R_{n,M}f\to P_nf$ in $L^1(H_n)$ for $f\in L^1(H_n)$.
+For bounded $f$ on $H_n$, the differences are dominated by
+$2\|f\|_\infty\mathbf1_{H_n}$, so order continuity and the
+subsequence criterion give convergence in $X$. Consequently
+$\|P_nf\|_X\le C\|f\|_X$ on bounded inputs supported on $H_n$.
+Approximate $\mathbf1_{H_n}f$ by bounded truncations in $X$ and
+$L^1(H_n)$ to obtain the same bound for all $f\in X$.
+Density of $\bigcup_nK_n$ and the identity on $K_n$ give
+$P_nf\to f$ in $X$. By the pairing identity and the lattice norm,
+\begin{equation}\label{eq:bfs-projections}
+ \|P_n\|_{X\to X}\le C,\qquad
+ \|P_ng\|_{X'}\le C\|g\|_{X'} .
+\end{equation}
+
+Here are global estimates on the sum endpoint, derived from
+\eqref{eq:bfs-prefix}. Fix $M$ and a union $A$ of cells of $H_M$.
+The two prefix matrices
+\[
+ F\longmapsto \Big(\int_A F\,d\mu\Big)\mathbf1_{H_0},\qquad
+ F\longmapsto \Big(\int_{H_0} F\,d\mu\Big)\mathbf1_A
+ \quad(F\in K_M)
+\]
+have Schur norms at most $\max(1,\mu(A))$, since $h_0=1$.
+Apply the first to $P_M|f|$ and the second to $\mathbf1_{H_0}$.
+The integrals over $A$ are preserved by $P_M$. We obtain
+\[
+ \int_A |f|\le
+   \frac{C^2\max(1,\mu(A))}{\|\mathbf1_{H_0}\|_X}\|f\|_X,\qquad
+ \int_A |g|\le C\max(1,\mu(A))\|\mathbf1_{H_0}\|_X\|g\|_{X'}.
+\]
+In the second inequality use the resulting bound on $\|\mathbf1_A\|_X$.
+For $E\subset H_L$, approximate $E$ by such unions inside $H_L$.
+Both $f$ and $g$ are in $L^1(H_L)$, the latter by testing the
+associate norm on $\mathbf1_{H_L}$. Absolute continuity of the
+integrals gives the same inequalities with $E$ in place of $A$.
+Then exhaust any $E$ of measure at most one by $E\cap H_L$.
+The identity
+\[
+ \|u\|_{L^1+L^\infty}=\sup_{\mu(E)\le1}\int_E |u|
+\]
+on this atomless space proves continuous inclusions
+$X,X'\hookrightarrow L^1+L^\infty$. The identity follows from the
+$K$-functional formula proved below, and it also gives membership
+in the sum whenever the supremum is finite.
+
+Finally \eqref{eq:bfs-prefix} and (C1) give a limit on $X$ with
+$\|T\|_{X\to X}\le C$ and $\|T-\hat T_n\|_{X\to X}\le2C\tau_{n+1}$.
+The limit agrees with the sum-space operator. For $M\ge n$, apply
+the proof of Proposition~\ref{prop:qn} in the Schur algebra on $K_M$
+to $T_M$ and $T_n\otimes1$. Both have Schur norm at most one,
+and the difference has Schur norm at most $2\tau_{n+1}$.
+Amplify the bound on $T_M^{d_n}$ to $X$ and let $M\to\infty$ to obtain
+\begin{equation}\label{eq:bfs-qn}
+ \|T^{d_n}\|_{X\to X}\le C\,2^{-nd_n}.
+\end{equation}
+This proves quasinilpotence.
+
+\subsection{Fibers, Splitting and Limit on the infinite tower}
+
+For an order-continuous Banach function space, the argument of
+Lemma~\ref{lem:ri-oc}(2) gives $X^*=X'$ by integration. Here are the
+local details. For $\ell\in X^*$ and each $H_m$, the set function
+$E\mapsto\ell(\mathbf1_E)$, $E\subset H_m$, is countably additive
+by order continuity. Testing finite disjoint unions with phases
+bounds its variation by $\|\ell\|\|\mathbf1_{H_m}\|_X$.
+Radon--Nikodym gives a density $\overline g$ on $H_m$. The densities
+agree on overlaps by uniqueness. For $f\in X$, test on
+$\mathbf1_{H_m}\min(|f|,m)g/|g|$, interpreted as zero when $g=0$.
+These tests are bounded functions on $H_m$, on which the representation
+follows from uniform simple-function approximation. Monotone convergence
+gives $\int|fg|\le\|\ell\|\|f\|_X$. Order continuity and bounded
+finite-support approximation extend the representation to all $X$.
+The reverse inequality for the norm follows from the integral, and
+phase tests identify $\|g\|_{X'}=\|\ell\|$.
+
+Suppose $M$ is a nonzero proper closed invariant subspace. Choose
+$0\ne f\in M$ and $0\ne g\in X'$ representing an annihilator by
+Hahn--Banach. Thus $\ip{c(T)f}g=0$ for every polynomial $c$.
+Choose $m$ with $\|\mathbf1_{H_m}f\|_1,\|\mathbf1_{H_m}g\|_1>0$
+and normalize these two local norms to one. For $h=f,g$ put
+\[
+ e_n(h)=\|\mathbf1_{H_m}(h-P_nh)\|_1,\qquad n\ge m .
+\]
+By \eqref{eq:local-commute} these errors tend to zero.
+
+Let $j>m$, $N>j$, $n=j-1$, and use the fair path set $\Pi_{j,N}$.
+For each of the two designated signs $\sigma$ let $h_s=V^sP_Nh$ and
+$h_s^\sigma=V^\sigma h_s$. Write $Q_{m,n}\subset\Omega_n$ for the
+prefixes whose slots from $m$ through $n-1$ are end slots. On the
+chosen end of the $n$-th coordinate and the end paths from $j$ to
+$N$, integration over $Q_{m,n}$ gives
+\begin{equation}\label{eq:local-fiber}
+ \E_s\|\mathbf1_{Q_{m,n}}(h_s^\sigma-P_nh)\|_{L^1(m_n)}
+ \le 2\|\mathbf1_{H_m}(P_Nh-P_nh)\|_1
+ \le 2 e_n(h).
+\end{equation}
+For the first inequality, the sum on the left, multiplied by $1/2$,
+is the integral of $|P_Nh-P_nh|$ on the part of $H_m$ where slot
+$n$ has sign $\sigma$. Here $P_nh$ is embedded in $K_N$.
+For the second inequality use $P_NP_n=P_n$, the commutation in
+\eqref{eq:local-commute}, and $L^1$ contractivity. The local norm
+of $P_nh$ is at least $1-e_n(h)$. If $e_n(h)\le1/4$, Markov's
+inequality at threshold $1/4$ therefore gives
+\begin{equation}\label{eq:end-local}
+ \|\mathbf1_{Q_{m,n}} h_s^\sigma\|_{L^1(m_n)}\ge\tfrac12
+ \quad\text{except on a fraction at most }8e_n(h).
+\end{equation}
+In particular, on these paths $\|h_s^\sigma\|_\infty\ge1/(2h_m)$.
+All estimates so far are uniform in $N>j$.
+
+To place the fibers in $\Sigma_j$ we also need a supremum-norm
+estimate. By \eqref{eq:fiberpair} over the end paths and
+\eqref{eq:local-commute}, for every locally integrable $a$,
+\begin{equation}\label{eq:infinite-U}
+ \E_s\|V^sP_Na\|_1=\|\mathbf1_{H_j}P_Na\|_1
+ \le\|\mathbf1_{H_j}a\|_1\le\|a\|_1 .
+\end{equation}
+For each of the locally normalized witnesses $h$, fix a decomposition
+$h=a_h+b_h$ with $a_h\in L^1$ and $b_h\in L^\infty$; it exists because
+$X,X'\hookrightarrow L^1+L^\infty$. Choose $\alpha_h>0$ with
+$\alpha_h(\|a_h\|_1+\|b_h\|_\infty)\le1/10$. These are choices
+for the proof, independent of $j,N$. Set $u_h=\alpha_h h$.
+Using $\|v\|_\infty\le c_{1,j}\|v\|_1$ on $K_j$, apply
+\eqref{eq:infinite-U} to $a_h$ and $L^\infty$ contractivity to $b_h$.
+This gives
+\[
+ \E_s\|V^sP_Nu_h\|_\infty
+ \le\alpha_h\big(c_{1,j}\|a_h\|_1+\|b_h\|_\infty\big)
+ \le c_{1,j}/10 .
+\]
+The fraction failing $\|V^sP_Nu_h\|_\infty\le2c_{1,j}$ is at most
+$1/20$. By \eqref{eq:end-local} the designated end of
+$V^sP_Nu_h$ has supremum norm at least $\alpha_h/(2h_m)$ off a
+fraction at most $8e_n(h)$. Since $h_{j-1}\to\infty$, we can take
+$j$ large enough that $c_{2,j}\le\alpha_h/(2h_m)$ for both witnesses.
+
+Write $\xi=u_f$, $\zeta=u_g$ and $H=\|\xi\|_X\|\zeta\|_{X'}$.
+Choose $j$ large enough that the two lower threshold conditions hold,
+that $8e_{j-1}(f)\le1/20$ and $8e_{j-1}(g)\le1/20$, and that
+$C^3H\,2^{-j}\le1/2$. These requirements involve no
+$\rho_j$-relative approximation. With $\rho_j$ now the fixed
+constant of \eqref{eq:infinite-Sigma}, choose $N>j$ with
+\begin{equation}\label{eq:infinite-primal}
+ C\|\xi-P_N\xi\|_X\|\zeta\|_{X'}\le\rho_j/8 .
+\end{equation}
+This is possible by strong convergence on $X$.
+For $v=P_N\xi$ and $w=P_N\zeta$, the union bound over the two
+supremum tests and the two end estimates, with designated sign $-$
+for $\xi$ and $+$ for $\zeta$, shows that at least $4/5$ of the paths
+satisfy $(V^sv,V^sw)\in\Sigma_j$.
+
+On each of these paths take $A_s\in\Ione(T_j)$ attaining a real
+pairing at least $\rho_j$, and take $A_s=0$ on all other paths.
+Define $B$ on $K_N$ as in \eqref{eq:Bpair}: it acts by $A_s$ on
+path $s$ and is zero on the non-path fibers. Then
+$\operatorname{Re}\ip{Bv}w\ge4\rho_j/5\ge3\rho_j/5$. The induction in
+Lemma~\ref{lem:splitting}, starting at $j$, uses (N1) and Split
+at stages $k\ge j$. It yields $D=c(T_N)\in\Ione(T_N)$ with
+\[
+ \Sn{D-B}\le\sum_{k=j}^{N-1}\gamma_k\le2^{-j-2}\rho_j .
+\]
+Take the representative $c\in z^2\C[z]$ of degree less than $d_N$.
+The Limit identity from Section~\ref{sec:proof} becomes
+\[
+ \ip{c(T)\xi}\zeta
+ =\ip{Dv}w+\ip{c(\hat T_N)(\xi-P_N\xi)}\zeta
+   +\ip{(c(T)-c(\hat T_N))\xi}\zeta .
+\]
+Indeed, $c(\hat T_N)$ maps $K_N$ into itself, and the exact
+pairing identity for $P_N$ computes the first term. By
+\eqref{eq:bfs-prefix} and \eqref{eq:bfs-projections},
+\[
+ |\ip{(D-B)v}w|\le C^3H\,2^{-j-2}\rho_j\le\rho_j/8 .
+\]
+The middle term is bounded by $\rho_j/8$ by
+\eqref{eq:infinite-primal}, since $c(\hat T_N)=D\otimes I$.
+For the final term apply (L2) first in the finite Schur algebra on
+$K_M$, $M\ge N$, to $T_M,T_N\otimes1$. Amplify the bound and
+let $M\to\infty$ in the operator norm on $X$. This yields
+\[
+ \|c(T)-c(\hat T_N)\|_{X\to X}
+ \le2C L(T_N)\tau_{N+1}\le C\gamma_N/7 .
+\]
+Since $N>j$, \eqref{eq:infinite-budget} and the choice of $j$ give
+$CH\gamma_N/7\le\rho_j/8$. Thus the real part of the Limit
+pairing is at least $(3/5-3/8)\rho_j>0$, a contradiction.
+There is no use of strong convergence on $X'$.
+
+\paragraph{The constant functional on $L^1$.}
+For $X=L^1$ and the test $g=1$, the locally normalized witness is
+$h=1/h_m$. For every $N\ge m$, $P_Nh=h\mathbf1_{H_N}$, so
+$e_n(h)=0$ for $n\ge m$. Both end fibers are constant $1/h_m$ on
+$K_{j-1}$ on every fair outer path. Their local $L^1$ norms on
+$Q_{m,j-1}$ are one and their supremum norms are $1/h_m$.
+In the supremum test take $a_h=0$, $b_h=h$ and, for example,
+$\alpha_h=h_m/10$. The scaled end supremum is $1/10$, which
+exceeds $c_{2,j}$ for sufficiently large $j$. In the Limit the
+functional enters through its $L^\infty$ norm and the exact
+pairing identity. These estimates allow $P_N1$ to differ from
+$1$ in $L^\infty$ norm by one for every $N$.
+
+\paragraph{The finite tower in Theorem~\ref{thm:bfs-tower}.}
+On the finite tower $L^1+L^\infty=L^1$ as a set, so the established
+sum embeddings allow global $L^1$ normalization of both witnesses.
+With $j=n+1$, apply Lemma~\ref{lem:fibers} for $r=1$ to both
+witnesses, using strong $L^1$ convergence of $P_n$. For all
+sufficiently large $j$ and every $N>j$ it supplies at least $3/5$
+good paths, with full $L^1$ norms at most two and designated end
+$L^1$ norms at least $1/2$. By \eqref{eq:compare} these pairs lie
+in $\Sigma_j$. Choose $j$ also with $C^3H\,2^{-j}\le1/2$ and then
+choose $N$ by \eqref{eq:infinite-primal}. The Splitting and Limit
+estimates just proved apply verbatim. Quasinilpotence in both cases
+is \eqref{eq:bfs-qn}.
+
+\subsection{Rearrangement invariance and the endpoint transfer}
+
+We give the infinite-measure replacements for
+Lemmas~\ref{lem:ri-oc} and~\ref{lem:ri-interp}. First, separability
+implies order continuity. A Banach function space is an ideal in the
+space of measurable function classes, hence $\sigma$-Dedekind complete,
+and a $\sigma$-Dedekind complete Banach lattice is $\sigma$-order
+continuous unless it contains a subspace isomorphic to $\ell^\infty$
+\cite[Prop.~1.a.7]{LT2}; see also \cite[Sect.~2.4]{MN}. (These are
+stated for real lattices; apply them to the real part of $X$, which is
+separable when $X$ is, and note that order continuity passes to the
+complexification through $|f|$.) Since
+$\ell^\infty$ is not separable, a separable Banach function space is
+order continuous in the sense used here.
+The locally defined duality above therefore applies, with $X'$ as
+the associate space. Bounded functions of finite-measure support
+are dense in $X$ by order continuity.
+
+For $u$ on the half-line put
+\[
+ K(t,u)=\inf_{u=a+b}(\|a\|_1+t\|b\|_\infty)
+        =\int_0^t u^*(s)\,ds,\qquad 0<t<\infty .
+\]
+Indeed, integrating any decomposition on a set of measure $t$
+bounds the integral of the decreasing rearrangement from above.
+Conversely, clip $u$ at height $u^*(t)$ and assign the clipped
+part to the bounded summand. The distribution formula for the
+excess gives the reverse bound, including the case of a plateau
+at the clipping height. The formula holds with value $+\infty$.
+In particular, taking $t=1$ and testing the local-integrability
+bound on a fixed unit interval after rearrangement gives
+$X\hookrightarrow L^1+L^\infty$. Equivalently the embedding
+constant is $\|\mathbf1_{[0,1]}\|_{X'}$, by rearrangement
+invariance and the supremum over sets of measure one.
+Testing the associate norm on such indicators also gives
+\[
+ \|g\|_{L^1+L^\infty}\le\|\mathbf1_{[0,1]}\|_X\|g\|_{X'} .
+\]
+
+For the other embedding and the interpolation bound, first let
+$u,v$ be bounded, nonnegative decreasing functions supported
+in $[0,R]$, with $\int_0^t u\le\int_0^t v$ for every $t\le R$.
+The grid argument of Lemma~\ref{lem:ri-interp} applies on $[0,R]$.
+In detail, average on the $2^l$ equal intervals of that set.
+The two vectors of means are decreasing and the initial sums
+for $u$ are bounded by those for $v$. The norm on the grid is
+absolute and permutation invariant. Test against decreasing
+nonnegative dual unit vectors and use summation by parts to
+bound the norm of the averaged $u$ by that of the averaged $v$.
+The averages converge a.e. to $u,v$ by their monotonicity,
+and are uniformly bounded on $[0,R]$. Order continuity gives
+norm convergence. We have proved $\|u\|_X\le\|v\|_X$ in this case.
+
+If $u$ is bounded with finite support, compare $u^*$ to
+$\|u\|_{L^1\cap L^\infty}\mathbf1_{[0,1]}$ in the preceding
+inequality, with $R$ large enough for both supports. This gives
+\begin{equation}\label{eq:infinite-endpoint-embedding}
+ \|u\|_X\le \|\mathbf1_{[0,1]}\|_X\|u\|_{L^1\cap L^\infty}.
+\end{equation}
+For any $u\in L^1\cap L^\infty$, discard the part where
+$|u|\le1/l$. The remainder has finite support and tends to
+$u$ in the intersection norm, so completeness of $X$ and
+local integrability give \eqref{eq:infinite-endpoint-embedding}
+for all such $u$.
+
+Now let $Q$ be a compatible linear map with both endpoint norms
+at most $a$. It acts on the sum and intersection with norm at
+most $a$ on each, and $K(t,Qu)\le aK(t,u)$. Take $u$ bounded
+with finite support, and set $v=a u^*$ and $b=(Qu)^*$.
+The function $b$ is bounded and integrable. For $R$ containing
+the support of $v$, the grid comparison gives
+$\|b\mathbf1_{[0,R]}\|_X\le a\|u\|_X$. Since $b$ is decreasing
+and integrable, its tail tends to zero in $L^1\cap L^\infty$,
+and hence in $X$ by \eqref{eq:infinite-endpoint-embedding}.
+Thus $\|Qu\|_X\le a\|u\|_X$. Extend this inequality from bounded
+finite-support inputs by density and completeness. The limit
+agrees with $Qu$ in the sum by the continuous inclusion into
+$L^1+L^\infty$. We have proved the exact transfer bound
+\[
+ \|Q\|_{X\to X}\le
+ \max(\|Q\|_{L^1\to L^1},\|Q\|_{L^\infty\to L^\infty}).
+\]
+This argument uses norm convergence in place of any Fatou
+passage. Applying it to the prefix matrices gives
+\eqref{eq:bfs-prefix} with $C_X=1$. The finite Schur limit
+bounds then hold with $C=1$, including the bound on $\|T\|$.
+
+\subsection{Transport of measure algebras}
+
+For Theorem~\ref{thm:ri-infinite}, enumerate the countably many
+pieces of Lemma~\ref{lem:dense} as $Q_i=\{a_i\}\times E_{n_i}$,
+of mass $b_i=m_{n_i}(a_i)$. Use the fair binary map $\beta_i$
+from Section~\ref{sec:ident} on $E_{n_i}$ and send $(a_i,s)$ to
+$\sum_{\ell<i} b_\ell+b_i\beta_i(s)$. On removing the binary
+ambiguities this is a measure-preserving identification modulo
+null sets. The target intervals fill the half-line since
+$\sum_i b_i=\infty$. There is no division by a total mass.
+Transport function classes by composition with the inverse,
+and conjugate $T$ by this one map on $L^1+L^\infty$.
+It preserves the endpoint norms, each rearrangement-invariant
+norm, and integration of products. The infinite-tower proof
+therefore proves Theorem~\ref{thm:ri-infinite}, including
+transitivity on all $L^p$, $1<p<\infty$, with the original
+equal-weight schedule.
+
+For Theorem~\ref{thm:bfs-tower}, decompose $S$ into countably many
+disjoint sets $S_i$ of finite positive measure, modulo a null set.
+On each $S_i$ the family $\{\mathbf1_E:E\subset S_i\}$ is separable
+in $X$, as a subspace of a separable metric space. Convergence in
+$X$ implies convergence in $L^1(S_i)$, and
+$\|\mathbf1_E-\mathbf1_F\|_{L^1(S_i)}=\nu(E\triangle F)$.
+Thus the finite measure algebra of each $S_i$ is separable
+in its measure metric. Conversely, separability in those metrics
+gives separability of every order-continuous Banach function
+space on the union: approximate indicators in $X$ by the
+dominated subsequence argument on each $S_i$, use finite
+linear combinations with rational complex coefficients, and
+then exhaust the union and truncate the function by order
+continuity.
+
+For the identification, each $S_i$ with the restricted measure is an
+atomless finite measure space whose measure algebra is separable in
+the measure metric. By Carath\'eodory's theorem
+\cite[\S331]{Fremlin3} this measure algebra is isomorphic, by a
+measure-preserving Boolean isomorphism, to that of an interval of
+length $\nu(S_i)$ with Lebesgue measure. Concatenate these intervals.
+The target is an interval of length $\nu(S)$ or the half-line.
+
+This construction gives an identification of measurable
+function classes: transport indicators, then simple functions,
+then take local limits in measure. It preserves products and
+integrals by simple-function approximation and monotone
+convergence. On the finite tower, match the two interval models
+by a constant dilation. If the measure on the tower is
+rescaled by a factor $a>0$ to match the original measure,
+the Schur norms are unchanged. When the proofs are written in the
+original tower measure $\mu$, an integral-dual representative for
+the rescaled measure becomes $a$ times that representative;
+this preserves the pairing and the associate norm of the
+functional. Transport the function norm by pullback. Under
+\eqref{eq:bfs-prefix} in this identification, the operator
+constructed on the tower conjugates to the operator asserted
+in Theorem~\ref{thm:bfs-tower}. If an atomless $\sigma$-finite
+measure algebra has a nonseparable finite piece, the indicator
+argument excludes a separable Banach function space on it.
+On any nonseparable Banach space, the closed span of the
+iterates of a nonzero vector is a proper invariant subspace.
+\qed
+
+\subsection{Examples on the half-line}
+
+\begin{enumerate}
+\item \textsc{Proved.} For $1\le p,q<\infty$ the spaces
+$L^p\cap L^q$ with the maximum norm and $L^p+L^q$ with the
+infimum norm are separable order-continuous rearrangement-invariant
+Banach function spaces. For the intersection, completeness
+follows by identifying the two local limits, and order
+continuity follows in both summands. For the sum, completeness
+follows from the quotient of $L^p\oplus_1L^q$ by the closed
+kernel of addition, which is closed by local $L^1$ convergence.
+If $f=a+b$, then $f\mathbf1_{E_n}$ has sum norm at most
+$\|a\mathbf1_{E_n}\|_p+\|b\mathbf1_{E_n}\|_q$, proving order
+continuity. Solidity of the sum follows by multiplying both
+summands by the same measurable factor of modulus at most
+one when passing from $f$ to a function dominated by $|f|$.
+For rearrangement invariance of the sum norm, use nonnegative
+decompositions of $|f|$: replace an arbitrary decomposition
+by $|f|=a_0+b_0$ with $0\le a_0\le|a|$ and
+$0\le b_0\le|b|$. An alternative direct proof of invariance
+is to use the dual norm. By Hahn--Banach and the integral
+representation proved above, the sum norm is
+\[
+ \sup_{\max(\|g\|_{p'},\|g\|_{q'})\le1}\int |fg|.
+\]
+Indeed, the restrictions of a functional to $L^p$ and $L^q$
+are bounded by its norm and have the same representative,
+as is seen on indicators of finite measure. The converse
+bound follows by testing decompositions. This supremum depends
+only on $f^*$ by the rearrangement inequality and its
+reverse supremum formula for decreasing step test functions.
+For the latter formula, choose nested finite sets of the
+prescribed measures on which $|f|$ takes its largest values,
+splitting plateau sets by atomlessness. Then approximate a
+decreasing test function from below by finite decreasing step
+functions. Finally, order continuity and the separable
+Lebesgue measure algebra give separability by the indicator
+argument above. Theorem~\ref{thm:ri-infinite} applies.
+
+\item \textsc{Standard; application proved.} For $1<p<\infty$ and
+$1\le q<\infty$, use the Lorentz Banach norm
+$\|t^{1/p}f^{**}(t)\|_{L^q(dt/t)}$, where
+$f^{**}(t)=t^{-1}\int_0^t f^*$.
+For the standard Lorentz norms and their Banach function
+space properties see Bennett and Sharpley,
+\emph{Interpolation of Operators}, Academic Press, 1988,
+the treatment of Lorentz spaces. To see order continuity,
+let $f_n=f\mathbf1_{E_n}$ with $E_n\downarrow\varnothing$.
+For every $\epsilon>0$, $\mu\{|f|>\epsilon\}<\infty$ for a
+function of finite Lorentz norm. Thus $f_n^*\to0$ pointwise
+on $(0,\infty)$ and $f_n^*\le f^*$. Integration on $(0,t)$
+gives $f_n^{**}(t)\to0$ because $f^*$ is integrable there.
+Dominated convergence in the defining $L^q(dt/t)$ norm gives
+order continuity. Separability follows on the half-line and
+Theorem~\ref{thm:ri-infinite} applies.
+
+\item \textsc{Standard; application proved.} Use the Luxemburg norm
+on $L^\Phi(0,\infty)$ for a finite Young function $\Phi$ with
+$\Phi(t)>0$ for $t>0$ and global $\Delta_2$, namely
+$\Phi(2t)\le K\Phi(t)$ for all $t\ge0$ with one finite $K$.
+For the Luxemburg Banach function norm see Rao and Ren,
+\emph{Theory of Orlicz Spaces}, Marcel Dekker, 1991.
+For $f\in L^\Phi$ the modular is finite at one positive
+scale, so global $\Delta_2$ makes
+$\int\Phi(|f|/\epsilon)<\infty$ for every $\epsilon>0$.
+If $E_n\downarrow\varnothing$, the integrals of
+$\Phi(|f|/\epsilon)$ over $E_n$ tend to zero. Hence the
+Luxemburg norm of $f\mathbf1_{E_n}$ is eventually at most
+$\epsilon$. This proves order continuity and thus
+separability on the half-line. Theorem~\ref{thm:ri-infinite}
+applies.
+\end{enumerate}
+
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[$p=\infty$]
@@ -1514,7 +2142,9 @@ operator on $L^p(0,\infty)$ that is transitive for every $1<p<\infty$. For
 each fixed $p$ it transfers to $L^p[0,1]$, but only through an isometry
 $f\mapsto(f\circ\phi)\,(\phi')^{1/p}$ that depends on $p$. So with equal
 weights, ``one operator for all $p$'' holds on $L^p(0,\infty)$ but not, in
-that form, on $L^p[0,1]$. The geometric slot weights \eqref{eq:weights} make
+that form, on $L^p[0,1]$. Section~\ref{sec:ri-infinite} extends the
+equal-weight operator to every separable rearrangement-invariant space
+on $[0,\infty)$. The geometric slot weights \eqref{eq:weights} make
 the total mass finite. This works because the Split constant degrades only
 through $\Sn H\le\lambda$, and $\lambda_k$ is fixed before $\tau_{k+1}$ is
 chosen.
@@ -1563,7 +2193,8 @@ closely. Any error in the adaptation is ours. The adaptation, the proofs and
 the numerical checks were developed with the assistance of AI models (Claude,
 Anthropic; Codex, OpenAI), and the manuscript was checked by three independent
 AI-assisted referee reads, and Section~\ref{sec:T2}, added in v2.1, was
-also checked by an AI-assisted referee read; the author has reviewed the final text and takes
+also checked by an AI-assisted referee read, and Section~\ref{sec:ri-infinite}, added in v3,
+was checked by two further AI-assisted referee reads; the author has reviewed the final text and takes
 responsibility for it.
 
 \begin{thebibliography}{99}
@@ -1588,13 +2219,19 @@ responsibility for it.
 
 \bibitem{FJKP} C.~Foias, I.~B. Jung, E.~Ko and C.~Pearcy, \emph{Transitive operators and a problem of Halmos}, Indiana Univ. Math. J. \textbf{56} (2007), no.~1, 119--133.
 
+\bibitem{Fremlin3} D.~H. Fremlin, \emph{Measure Theory, Volume 3: Measure Algebras}, Torres Fremlin, Colchester, 2002.
+
 \bibitem{GR} S.~Grivaux and M.~Roginskaya, \emph{A general approach to Read's type constructions of operators without non-trivial invariant closed subspaces}, Proc. London Math. Soc. (3) \textbf{109} (2014), no.~3, 596--652; arXiv:1301.6143.
 
 \bibitem{Halmos70} P.~R. Halmos, \emph{Ten problems in Hilbert space}, Bull. Amer. Math. Soc. \textbf{76} (1970), 887--933.
 
 \bibitem{Halmos3} L.~Cheng, J.~Fang and C.~Jiang, \emph{On the third problem of Halmos on Banach spaces}, arXiv:2203.14670.
 
+\bibitem{LT2} J.~Lindenstrauss and L.~Tzafriri, \emph{Classical Banach Spaces II: Function Spaces}, Springer, 1979.
+
 \bibitem{Lomonosov} V.~I. Lomonosov, \emph{Invariant subspaces of the family of operators that commute with a completely continuous operator}, Funct. Anal. Appl. \textbf{7} (1973), 213--214.
+
+\bibitem{MN} P.~Meyer-Nieberg, \emph{Banach Lattices}, Springer, 1991.
 
 \bibitem{RR} H.~Radjavi and P.~Rosenthal, \emph{Invariant Subspaces}, 2nd ed., Dover, 2003.
 
