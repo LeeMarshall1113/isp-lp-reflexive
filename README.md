@@ -1,18 +1,20 @@
-# An operator on L^p[0,1], 1 < p < ∞, without non-trivial closed invariant subspaces
+# One operator without non-trivial closed invariant subspaces on every separable rearrangement-invariant space on [0,1]
 
-Lee Marshall, 2 December 2026.
+Lee Marshall. v1 and v2 both dated 2 December 2026.
 
-`paper.pdf` constructs a single bounded operator T on L^1[0,1] with these properties:
-- T maps every L^p[0,1] into itself.
-- T is a contraction on each of those spaces, and quasinilpotent.
-- For every 1 < p < ∞, T has no closed invariant subspace other than {0} and the whole space.
+`paper.pdf` constructs a single bounded operator T on L^1[0,1]. On **every separable rearrangement-invariant space** on [0,1], T has no closed invariant subspace other than {0} and the whole space. Those spaces include:
+- L^p for 1 ≤ p < ∞;
+- Lorentz spaces L^{p,q};
+- separable Orlicz spaces.
 
-This answers the invariant subspace problem negatively for L^p, 1 < p < ∞. That is a reflexive Banach space, and as far as we know it is the first reflexive space on which the problem has been answered.
+T is also a quasinilpotent contraction on each of these spaces. Among the spaces covered are **reflexive** ones (L^p for 1 < p < ∞, reflexive Lorentz and Orlicz spaces). As far as we know, this is the first time the invariant subspace problem has been answered negatively on a reflexive Banach space.
+
+v1 proved the L^p case for 1 < p < ∞. v2 adds Section 7 (Theorem 7.2), which covers all separable rearrangement-invariant spaces with the same operator. ℓ^p (p ≠ 2) remains open.
 
 The method adapts the ℓ² construction of Claude (Anthropic), *A counterexample to the invariant subspace problem on ℓ²* (2 December 2026), <https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces>.
 
 ## Contents
-- `paper.tex` and `paper.pdf`: the paper (13 pages).
+- `paper.tex` and `paper.pdf`: the paper (17 pages).
 - `check_step2.py`: a numerical check of the step lemma's estimates, with the paper's constants, on small instances (numpy).
 - `check_rank.py`: a numerical check of the kernel-basis structure used in the step lemma.
 

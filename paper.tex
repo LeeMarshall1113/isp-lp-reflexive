@@ -25,11 +25,11 @@
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\E}{\mathbb{E}}
 
-\title[A transitive operator on $L^p$, $1<p<\infty$]{An operator on $L^p[0,1]$, $1<p<\infty$, without non-trivial closed invariant subspaces}
+\title[A transitive operator on rearrangement-invariant spaces]{One operator without non-trivial closed invariant subspaces on every separable rearrangement-invariant space on $[0,1]$}
 
 \author{Lee Marshall}
 
-\date{2 December 2026}
+\date{2 December 2026 (v1); v2, 2 December 2026}
 
 
 
@@ -40,7 +40,11 @@ $L^p[0,1]$ into itself for every $1\le p\le\infty$, is a contraction and
 quasinilpotent on each of these spaces, and, for every $1<p<\infty$, has no
 closed invariant subspace in $L^p[0,1]$ other than $\{0\}$ and $L^p[0,1]$.
 In particular the invariant subspace problem has a negative answer on a
-reflexive Banach space. The method is that of the recent counterexample on
+reflexive Banach space. The same operator is transitive on every separable
+rearrangement-invariant Banach function space on $[0,1]$, for example on
+$L^1[0,1]$, on the separable Lorentz spaces and on the separable Orlicz
+spaces; this includes reflexive rearrangement-invariant spaces other than
+the $L^p$ spaces. The method is that of the recent counterexample on
 $\ell^2$ due to Claude (Anthropic), \emph{A counterexample to the invariant
 subspace problem on $\ell^2$} (December 2026; Lean theorem
 \texttt{IspMinimal.\allowbreak exists\_no\_\allowbreak invariant\_subspace}): a tower of finite
@@ -135,6 +139,14 @@ invariant subspace. Every $L^p[0,1]$ with $1<p<\infty$ and $p\ne2$ is such a
 space, and so is every Banach space isometric to one of them.
 \end{corollary}
 
+\noindent Section~\ref{sec:ri} extends part (3) from $L^p$ to every
+separable rearrangement-invariant Banach function space on $[0,1]$
+(Theorem~\ref{thm:ri}). This includes $p=1$, and it includes the separable
+Lorentz and Orlicz spaces, among them reflexive spaces other than the $L^p$
+spaces. The existence of a transitive operator on $L^1[0,1]$ was already
+known (Remark~\ref{rem:p1}). Theorem~\ref{thm:ri} shows that the operator of
+Theorem~\ref{thm:main} also has this property on $L^1[0,1]$.
+
 \noindent The restriction $p\ne2$ is needed only because $L^2[0,1]$ is a
 Hilbert space. Theorem~\ref{thm:main} does cover $p=2$, but that case is the
 theorem of Claude (Anthropic) \cite{Anthropic}; for it the present paper only
@@ -145,7 +157,8 @@ Section~\ref{sec:notation} fixes notation. Section~\ref{sec:mult} proves the
 multiplier lemma. Section~\ref{sec:step} proves the step lemma, Reach and
 Split, with explicit constants. Section~\ref{sec:tower} builds the tower,
 the measure space and $T$, and proves (1), (2) and the identification with
-$L^p[0,1]$. Section~\ref{sec:proof} proves (3). Section~\ref{sec:remarks}
+$L^p[0,1]$. Section~\ref{sec:proof} proves (3). Section~\ref{sec:ri} proves
+the extension to rearrangement-invariant spaces. Section~\ref{sec:remarks}
 discusses $p=1$, $p=\infty$, $\ell^p$ and other variants.
 
 \section{Notation}\label{sec:notation}
@@ -304,10 +317,11 @@ properties.
 \item[(0)] $(K^D,S)$ is a block of dimension $dD$, with cyclic vector
 $c=(e,0,\dots,0)$.
 \item[(a)] $\Sn{S-t\otimes1}\le\tau$; in particular $\Sn S\le1$.
-\item[(b)] \textbf{(Reach)} There is $\kappa>0$ such that, for every
-$p\in[1,\infty]$ and all $v,w\in K^D$ with
+\item[(b)] \textbf{(Reach)} There is $\kappa>0$ such that, for all
+exponents $r,r'\in[1,\infty]$ (not necessarily conjugate) and all
+$v,w\in K^D$ with
 \[
-\|v\|_p\le2,\quad\|w\|_q\le2,\quad\|V^-v\|_p\ge\tfrac12,\quad\|V^+w\|_q\ge\tfrac12,
+\|v\|_r\le2,\quad\|w\|_{r'}\le2,\quad\|V^-v\|_r\ge\tfrac12,\quad\|V^+w\|_{r'}\ge\tfrac12,
 \]
 there is $A\in\Ione(S)$ with $\operatorname{Re}\ip{Av}{w}\ge\kappa$.
 \item[(c)] \textbf{(Split)} For all $A_-,A_+\in\Ione(t)$,
@@ -347,8 +361,8 @@ $K$ that we let act on every slot ($\delta_j\otimes1$). For $v\in F_k$ the
 slot $j$ component of $(y-\delta_k)v$ is $(u_j-u_k)tv_j+\tau v_{j-1}$. This
 vanishes for $j<k$ (because $v_j=v_{j-1}=0$) and for $j=k$ (because
 $v_{k-1}=0$). So $(y-\delta_k)F_k\subseteq F_{k+1}$. The operators $y$ and
-$\delta_j\otimes1$ all commute, since they are polynomials in the commuting
-operators $x,U,H$ in which $U$ and $H$ appear only through $y$. Hence
+$\delta_j\otimes1$ all commute, since $\delta_j\otimes1=u_jx$ and $x$
+commutes with $U$ and $H$, hence with $y$. Hence
 $\prod_{j=0}^{D-1}(y-\delta_j)$ maps $F_0$ into $F_D=\{0\}$, so it is zero.
 Expanding,
 \[
@@ -411,7 +425,7 @@ shift along $f_0,\dots,f_{\hat d-1}$ with non-zero weights, which gives the firs
 two consequences. For \eqref{eq:Sd}, among the $d$ consecutive indices
 $i,\dots,i+d-1$ exactly one is $\equiv d-1\pmod d$. Hence
 $S^df_i=\varepsilon f_{i+d}=\varepsilon x^ay^{b+1}c=\varepsilon yf_i$ when
-$b<D-1$. When $b=D-1$ the chain reaches $f_{m-1}$ and then $0$, so
+$b<D-1$. When $b=D-1$ the chain reaches $f_{\hat d-1}$ and then $0$, so
 $S^df_i=0=\varepsilon x^ay^Dc=\varepsilon yf_i$.
 \end{proof}
 
@@ -499,8 +513,8 @@ $W\subseteq\mathcal F_{d(D-1)-(d-1)^2}$.
 
 \begin{proof}
 \emph{(i) $W\subseteq\ker(y-x)$.} For $z\in W$, $(yz)_{D-1}=u_{D-1}tz_{D-1}=tz_{D-1}=(xz)_{D-1}$.
-All other slots of $yz$ and $xz$ vanish, because $N$ moves slot $D-1$ out of
-range.
+All other slots of $yz$ and $xz$ vanish, because $H$ annihilates vectors supported in
+slot $D-1$.
 
 \emph{(ii) $\dim\ker(y-x)=d$.} By \eqref{eq:iso}, $\ker(y-x)$ corresponds to
 the kernel of multiplication by $Y-X$ on $\mathcal A$. That kernel has
@@ -554,17 +568,23 @@ $v_0\ne0$ and $w_{D-1}\ne0$.
 
 Now we make the bound uniform in $p$. Let $m'_{\min}>0$ be the least mass of
 $K^D$ and $|m|$ the total mass of $K$, and put
-$c_1=\max(1,1/m'_{\min})$ and $c_2=\frac12\min(1,1/|m|)$. Let $p\in[1,\infty]$
+$c_1=\max(1,1/m'_{\min})$ and $c_2=\frac12\min(1,1/|m|)$. Let $r,r'\in[1,\infty]$
 and let $(v,w)$ satisfy the hypotheses of (b). By \eqref{eq:compare},
-applied in $K^D$ with exponents $p$ and $q$ and in $K$ to $v_0$ and
+applied in $K^D$ with exponents $r$ and $r'$ and in $K$ to $v_0$ and
 $w_{D-1}$,
 \[
 (v,w)\in\Sigma:=\Big\{(v,w):\|v\|_\infty,\|w\|_\infty\le2c_1,\ \|v_0\|_\infty\ge c_2,\ \|w_{D-1}\|_\infty\ge c_2\Big\}.
 \]
-$\Sigma$ does not depend on $p$, is closed and bounded in the
+$\Sigma$ does not depend on $r,r'$, is closed and bounded in the
 finite-dimensional space $K^D\times K^D$, hence compact, and $\Phi>0$ on
-$\Sigma$. So $\kappa:=\min_\Sigma\Phi>0$ does what (b) requires, for every
-$p\in[1,\infty]$ at once.
+$\Sigma$. So $\kappa:=\min_\Sigma\Phi>0$ does what (b) requires, for all
+$r,r'\in[1,\infty]$ at once. The enlargement from conjugate pairs (as stated
+in v1 of this paper) to arbitrary pairs leaves $\Sigma$, $\Phi$, and
+$\kappa=\min_\Sigma\Phi$ unchanged. Thus every tower obtained with the v1
+choices of $\tau_{k+1}$ and multipliers is admissible here, with identical
+blocks and limit. Using the same enumeration of pieces in
+Section~\ref{sec:ident} also gives the identical transported operator
+$\mathbf T$.
 \qed
 
 This completes the proof of Lemma~\ref{lem:step}.
@@ -587,7 +607,8 @@ built and the reach constants $\kappa_1,\dots,\kappa_k$ from earlier steps fixed
 $\lambda=\lambda_k$. This gives $D_k$, the space
 $K_{k+1}=K_k^{D_k}$ with slot weights $w^{(k)}=w^{\lambda_k,D_k}$, the block
 $(K_{k+1},T_{k+1})$ with $T_{k+1}=S$ and $d_{k+1}=d_kD_k$, and its reach
-constant $\kappa_{k+1}>0$ (the constant $\kappa$ of Lemma~\ref{lem:step}(b)).
+constant $\kappa_{k+1}>0$ (the constant $\kappa=\min_\Sigma\Phi$ defined in
+the proof of Lemma~\ref{lem:step}(b)).
 \end{enumerate}
 The hypothesis $\Sn{T_k}\le1-\tau_{k+1}$ of Lemma~\ref{lem:step} holds
 inductively: by (a) and (C1),
@@ -658,7 +679,7 @@ Every $j\in\Omega$ has a least $N$ with $j_{\ge N}\in E_N$, so $\Omega$ is the
 disjoint union of the countably many \emph{pieces} $\{a\}\times E_N$ with
 $N=0$ or $a\in\Omega_N$, $a_{N-1}\notin\{0,D_{N-1}-1\}$. On a piece, $\mu$ is
 $m_N(a)\pi_N$. The indicators of the cylinders
-$\{a\}\times\{s_N,\dots,s_{M-1}\}\times E_M$, with $s_k$ end slots, are
+$\{a\}\times\prod_{k=N}^{M-1}\{s_k\}\times E_M$, with $s_k$ end slots, are
 indicators of atoms of $K_M$. These cylinders and their finite unions form
 an algebra generating the Borel sets of the piece, a Cantor space. In a
 finite measure space, the indicators of an algebra of sets that generates
@@ -916,6 +937,271 @@ controlled by the Schur norm through \eqref{eq:RT}, which makes all
 constants, and hence the operator, independent of $p$.
 \end{remark}
 
+\section{Rearrangement-invariant spaces}\label{sec:ri}
+
+\begin{definition}\label{def:ri}
+A \emph{rearrangement-invariant space} on $[0,1]$ is a Banach space $X$ of
+(classes of) complex measurable functions on $[0,1]$ with Lebesgue measure
+such that:
+\begin{enumerate}
+\item[(R1)] (lattice) if $f\in X$, $g$ is measurable and $|g|\le|f|$ a.e., then
+$g\in X$ and $\|g\|_X\le\|f\|_X$;
+\item[(R2)] (rearrangement invariance) if $f\in X$ and $|g|$ is equimeasurable
+with $|f|$, then $g\in X$ and $\|g\|_X=\|f\|_X$;
+\item[(R3)] $L^\infty[0,1]\subseteq X\subseteq L^1[0,1]$, with continuous
+inclusions.
+\end{enumerate}
+\end{definition}
+
+We impose no Fatou property. Examples of separable rearrangement-invariant
+spaces are $L^p$ for $1\le p<\infty$, the Lorentz spaces $L^{p,q}$ with
+$1<p<\infty$ and $1\le q<\infty$ (with the norm defined using $f^{**}$),
+and the Orlicz spaces $L^\Phi$ for finite Young functions $\Phi$ satisfying
+$\Delta_2$ at infinity. The Lorentz spaces in this range are reflexive
+when $1<q<\infty$. For $q\ne p$, $L^{p,q}$ differs from every $L^r$ as a
+set of measurable function classes. An Orlicz space in the stated class
+is reflexive when the complementary Young function also satisfies
+$\Delta_2$ at infinity.
+
+\begin{theorem}\label{thm:ri}
+Let $\mathbf T$ be the operator of Theorem~\ref{thm:main}, built by
+Construction~\ref{con:tower} and transported by the map $\Theta$ of
+Section~\ref{sec:ident}. Let $X$ be a separable rearrangement-invariant space
+on $[0,1]$. Then $\mathbf TX\subseteq X$, $\|\mathbf T\|_{X\to X}\le1$,
+$\mathbf T|_X$ is quasinilpotent, and the only closed subspaces
+$M\subseteq X$ with $\mathbf TM\subseteq M$ are $\{0\}$ and $X$.
+\end{theorem}
+
+Separability is exactly the boundary in this class: on a non-separable Banach
+space the closed span of the orbit of any non-zero vector is a proper closed
+invariant subspace.
+
+\subsection{Order continuity and the dual}
+Let $X$ be a separable rearrangement-invariant space and put
+$\varphi(t)=\|\mathbf 1_{[0,t]}\|_X$, an increasing function. If
+$\inf_{t>0}\varphi(t)=b>0$, the indicators $\mathbf 1_{[0,t]}$, $0<t<1$, form an
+uncountable family with pairwise distances at least $b$ (by (R1) and (R2)),
+contradicting separability. So $\varphi(t)\to0$ as $t\downarrow0$. Consequently,
+if $|g_j|\le M$ and $g_j\to0$ in measure, then for every $\epsilon>0$
+\begin{equation}\label{eq:bddconv}
+\|g_j\|_X\le\epsilon\|\mathbf 1\|_X+M\varphi\big(\mathrm{Leb}\{|g_j|>\epsilon\}\big),
+\end{equation}
+so $\|g_j\|_X\to0$.
+
+\begin{lemma}\label{lem:ri-oc}
+Let $X$ be a separable rearrangement-invariant space and $f\in X$.
+\begin{enumerate}
+\item $\|f\mathbf 1_{\{|f|>R\}}\|_X\to0$ as $R\to\infty$; bounded functions are dense in $X$.
+\item Every $\ell\in X^*$ has the form $\ell(f)=\int f\overline G$ with
+$G\in L^1[0,1]$ and $\|G\|_{X'}:=\sup_{\|f\|_X\le1}\int|fG|\le\|\ell\|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Let $u=f^*$ be the decreasing rearrangement of $|f|$, which lies in $X$ by
+(R2). Suppose $\|u\mathbf 1_{(0,\delta)}\|_X\ge b>0$ for all $\delta>0$. Then
+$u$ is unbounded near $0$, since $\varphi(\delta)\to0$. Regard $[0,1)$ as a
+circle and let $u_a(t)=u((t-a)\bmod1)$, which lies in $X$ with
+$\|u_a\|_X=\|u\|_X$ by (R2). For $a\ne c$, $u_c$ is bounded on a short interval
+$(a,a+\delta)$, while $u_a(t)=u(t-a)\to\infty$ as $t\downarrow a$; shrinking
+$\delta$ we get $u_a\ge2u_c$ there, so
+$|u_a-u_c|\ge\frac12u_a\mathbf 1_{(a,a+\delta)}$ and, by (R1), (R2),
+$\|u_a-u_c\|_X\ge\frac12\|u\mathbf 1_{(0,\delta)}\|_X\ge b/2$. This
+uncountable separated family contradicts separability. Hence
+$\|u\mathbf 1_{(0,\delta)}\|_X\to0$. Since $|f|\mathbf 1_{\{|f|>R\}}$ is
+equimeasurable with $u\mathbf 1_{(0,\lambda(R))}$, where
+$\lambda(R)=\mathrm{Leb}\{|f|>R\}\to0$, (1) follows from (R1) and (R2).
+
+(2) Put $\nu(A)=\ell(\mathbf 1_A)$. If $A_j\downarrow\emptyset$ then
+$\|\mathbf 1_{A_j}\|_X\le\varphi(\mathrm{Leb}A_j)\to0$, so $\nu$ is countably
+additive, and it vanishes on null sets. For disjoint $A_1,\dots,A_k$ and
+unimodular $\alpha_i$ with $\alpha_i\nu(A_i)=|\nu(A_i)|$,
+$\sum_i|\nu(A_i)|=\ell(\sum_i\alpha_i\mathbf 1_{A_i})\le\|\ell\|\|\mathbf 1\|_X$, so $\nu$
+has finite variation. By the Radon--Nikodym theorem $\nu(A)=\int_A\overline G$
+for some $G\in L^1$, and $\ell(f)=\int f\overline G$ for simple, hence (by
+uniform approximation and (R3)) for bounded $f$. For $f\in X$ and $j\ge1$,
+testing $\ell$ on the bounded function $\min(|f|,j)\,G/|G|$ (zero where $G=0$)
+gives $\int\min(|f|,j)|G|\le\|\ell\|\|f\|_X$, and monotone convergence gives
+$\int|fG|\le\|\ell\|\|f\|_X$. Finally, truncations $f\mathbf 1_{\{|f|\le R\}}$
+converge to $f$ in $X$ by (1) and in $L^1(|G|)$ by dominated convergence, so
+$\ell(f)=\int f\overline G$ on all of $X$.
+\end{proof}
+
+\subsection{Uniform bounds on $X$}
+
+\begin{lemma}\label{lem:ri-interp}
+Let $X$ be a separable rearrangement-invariant space and let $Q$ be a linear
+operator on $L^1[0,1]$ with $\|Q\|_{L^1\to L^1}\le1$ and
+$\|Q\|_{L^\infty\to L^\infty}\le1$. Then $QX\subseteq X$ and
+$\|Q\|_{X\to X}\le1$.
+\end{lemma}
+
+\begin{proof}
+This is the classical fact that separable rearrangement-invariant spaces are
+exact interpolation spaces for $(L^1,L^\infty)$; we include a short proof that
+uses only (R1)--(R3) and separability. First let $f\in L^\infty$. For
+$0<t\le1$ the $K$-functional
+$K(t,f)=\inf_{f=a+b}(\|a\|_1+t\|b\|_\infty)$ equals $\int_0^tf^*$
+\cite{BL}: every decomposition bounds $\sup_{\mathrm{Leb}E=t}\int_E|f|$ from
+above, and clipping $f$ at height $f^*(t)$ attains it. The endpoint bounds give
+$K(t,Qf)\le K(t,f)$, so $g=(Qf)^*$ and $h=f^*$, both bounded and decreasing,
+satisfy $\int_0^tg\le\int_0^th$ for all $t$.
+
+For $m=2^j$ let $D_m$ average over the $m$ dyadic intervals of length $1/m$.
+The vectors of values of $D_mg$ and $D_mh$ are decreasing and satisfy
+$\sum_{l\le i}(D_mg)_l\le\sum_{l\le i}(D_mh)_l$ for every $i$. The norm
+$\|\cdot\|_X$ restricted to step functions on these intervals is a norm on
+$\C^m$ that is absolute and permutation invariant, by (R1), (R2). By the
+Hahn--Banach theorem on $\C^m$, the norm of a decreasing non-negative vector is
+the supremum of its pairings with dual unit vectors, and these can be taken
+non-negative and decreasing (taking moduli and sorting does not increase the
+dual norm and does not decrease the pairing). For such a dual vector $u$, with
+$u_{m+1}=0$, summation by parts gives
+\[
+\sum_iu_i\big((D_mg)_i-(D_mh)_i\big)=\sum_i(u_i-u_{i+1})\sum_{l\le i}\big((D_mg)_l-(D_mh)_l\big)\le0 ,
+\]
+so $\|D_mg\|_X\le\|D_mh\|_X$. Next, $D_mh$ is the limit, uniformly bounded and
+in measure, of averages of $q$ equally spaced rotations of $h$ within each
+dyadic interval (Riemann sums of the bounded monotone function $h$), and each
+such average has norm at most $\|h\|_X$ by (R2); so $\|D_mh\|_X\le\|h\|_X$ by
+\eqref{eq:bddconv}. Finally $D_mg\to g$ a.e. and boundedly, so
+$\|g\|_X=\lim_m\|D_mg\|_X$ by \eqref{eq:bddconv}, and
+$\|Qf\|_X=\|g\|_X\le\|h\|_X=\|f\|_X$.
+
+For general $f\in X$ take bounded $f_j\to f$ in $X$ (Lemma~\ref{lem:ri-oc}(1)).
+Then $(Qf_j)$ is Cauchy in $X$, and $Qf_j\to Qf$ in $L^1$; by (R3) the two
+limits agree, so $Qf\in X$ and $\|Qf\|_X\le\|f\|_X$.
+\end{proof}
+
+Transport everything to the tower by $\Theta$ (Section~\ref{sec:ident}).
+Put $m=\mu(\Omega)$ and let $X_\Omega=\{F:\Theta F\in X\}$ with
+$\|F\|_{X_\Omega}=\|\Theta F\|_X$. Then $X_\infty\subseteq X_\Omega
+\subseteq X_1$ continuously. Since $\Psi_*\mu=m\,\mathrm{Leb}$,
+$\|\Theta F\|_{L^1}=m^{-1}\|F\|_{X_1}$ and
+$\|\Theta F\|_{L^\infty}=\|F\|_{X_\infty}$. Thus conjugation by $\Theta$
+preserves both endpoint operator norms whenever they are finite. For
+$\ell\in X_\Omega^*$ let $g\in L^1[0,1]$ represent
+$\ell\circ\Theta^{-1}$ by Lemma~\ref{lem:ri-oc}(2). Then
+$G=m^{-1}g\circ\Psi\in X_1$ and, for every $F\in X_\Omega$,
+\[
+\ell(F)=\int_{[0,1]}(\Theta F)\overline g\,d\mathrm{Leb}
+       =\int_\Omega F\overline G\,d\mu=\ip FG .
+\]
+For $G\in X_1$ set
+$\|G\|_{X_\Omega'}=\sup_{\|F\|_{X_\Omega}\le1}\int_\Omega |FG|\,d\mu$,
+allowing the value $+\infty$. By (R1) on $X_\Omega$, the same supremum
+can be taken over $|\ip FG|$ when the associate norm is finite.
+For the representative above, $\|G\|_{X_\Omega'}=\|\ell\|$.
+
+\begin{lemma}\label{lem:ri-tower}
+\begin{enumerate}
+\item For every $n$ and every operator $A$ on $K_n$,
+$\|A\otimes I\|_{X_\Omega\to X_\Omega}\le\Sn A$. In particular
+$\|\hat T_n\|_{X_\Omega}\le1$ and $\|\hat T_{n+1}-\hat T_n\|_{X_\Omega}\le\tau_{n+1}$.
+\item $\|P_N\|_{X_\Omega\to X_\Omega}\le1$, and $P_NF\to F$ in $X_\Omega$ for every $F\in X_\Omega$.
+\item $T$ maps $X_\Omega$ into itself, $\|T\|_{X_\Omega}\le1$, $\|T-\hat T_n\|_{X_\Omega}\le2\tau_{n+1}$,
+and $\|T^{d_n}\|_{X_\Omega}\le2^{-nd_n}$.
+\item $\|P_NG\|_{X_\Omega'}\le\|G\|_{X_\Omega'}$ for $G\in X_1$, and
+$\ip{P_NF}G=\ip F{P_NG}$ for $F,G\in X_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) As in Section~\ref{sec:tower}, $\|A\otimes I\|_{X_r}\le\|A\|_r\le\Sn A$ for
+$r=1,\infty$. The case $A=0$ is immediate. For $A\ne0$, apply
+Lemma~\ref{lem:ri-interp} to the transport of $(A\otimes I)/\Sn A$.
+The two consequences follow from
+$\Sn{T_n}\le1$ and Lemma~\ref{lem:step}(a).
+(2) The bound follows in the same way from Lemma~\ref{lem:PN}(1).
+If $F\in X_\infty$, Lemma~\ref{lem:PN}(4) gives $P_NF\to F$ in $X_1$,
+and Lemma~\ref{lem:PN}(1) bounds $P_NF-F$ uniformly in $X_\infty$.
+Thus $\Theta(P_NF-F)$ is uniformly bounded and tends to zero in measure,
+so \eqref{eq:bddconv} gives convergence in $X_\Omega$. The contraction
+bound and Lemma~\ref{lem:ri-oc}(1) extend convergence to all of $X_\Omega$.
+(3) By (1) the series $\hat T_0+\sum_n(\hat T_{n+1}-\hat T_n)$ converges in
+operator norm on $X_\Omega$, and its limit agrees with $T$ on
+$X_\Omega\subseteq X_1$. The bounds follow as in Section~\ref{sec:tower} and the
+proof of Proposition~\ref{prop:qn}, using (C1) and (C3).
+(4) For $F,G\in X_1$ both sides of the identity equal the finite sum in the
+proof of Lemma~\ref{lem:PN}(2); each integrand is integrable because its projected factor
+belongs to $K_N\subset X_\infty$ and its other factor belongs to $X_1$.
+Then $|\ip F{P_NG}|=|\ip{P_NF}G|\le\|P_NF\|_{X_\Omega}\|G\|_{X_\Omega'}\le\|F\|_{X_\Omega}\|G\|_{X_\Omega'}$.
+\end{proof}
+
+By Lemma~\ref{lem:ri-tower}(3) and conjugation by $\Theta$, $\mathbf T$ is a
+quasinilpotent contraction on $X$. It remains to prove transitivity.
+
+\subsection{Proof of transitivity}
+Suppose $M\subseteq X_\Omega$ is a closed $T$-invariant subspace with
+$\{0\}\ne M\ne X_\Omega$. Choose $0\ne\xi\in M$, and by the Hahn--Banach
+theorem and Lemma~\ref{lem:ri-oc}(2) choose $0\ne\zeta\in X_1$ with
+$\|\zeta\|_{X_\Omega'}<\infty$ and $\ip F\zeta=0$ for all $F\in M$. Both are
+non-zero in $X_1$; rescale so that $\|\xi\|_1=\|\zeta\|_1=1$ (norms in
+$X_1=L^1(\mu)$), and put
+\[
+H=\|\xi\|_{X_\Omega}\,\|\zeta\|_{X_\Omega'}<\infty .
+\]
+As before $\ip{c(T)\xi}\zeta=0$ for every polynomial $c$.
+
+\emph{Order of choices.} By Lemma~\ref{lem:PN}(4) with $r=1$, applied to both
+$\xi$ and $\zeta$, fix $n$ with
+\[
+\sup_{k\ge n}\max\big(\|\xi-P_k\xi\|_1,\|\zeta-P_k\zeta\|_1\big)\le\tfrac1{80}
+\qquad\text{and}\qquad H\,2^{-n}\le1 .
+\]
+Let $\kappa=\kappa_{n+1}$. By Lemma~\ref{lem:ri-tower}(2) fix $N\ge n+2$ with
+$\|\xi-P_N\xi\|_{X_\Omega}\|\zeta\|_{X_\Omega'}\le\kappa/8$. Put $v=P_N\xi$,
+$w=P_N\zeta$, and $\Pi=\Pi_{n+1,N}$ as in Section~\ref{sec:proof}.
+
+\emph{Fibers.} Apply Lemma~\ref{lem:fibers} with $r=1$ to $F=\xi$, $\sigma=-$,
+and to $F=\zeta$, $\sigma=+$ (the lemma is stated for all $r\in[1,\infty)$).
+At least $\frac35$ of the paths $s\in\Pi$ satisfy
+\[
+\|V^sv\|_1\le2,\quad\|V^sw\|_1\le2,\quad\|V^-V^sv\|_1\ge\tfrac12,\quad\|V^+V^sw\|_1\ge\tfrac12 .
+\]
+By Lemma~\ref{lem:step}(b) with $r=r'=1$, for each such $s$ there is
+$A_s\in\Ione(T_{n+1})$ with $\operatorname{Re}\ip{A_sV^sv}{V^sw}\ge\kappa$; put
+$A_s=0$ on the other paths and define $B$ on $K_N$ as in
+Section~\ref{sec:proof}. Then, exactly as in \eqref{eq:Bpair},
+$\operatorname{Re}\ip{Bv}w\ge\frac35\kappa$.
+
+\emph{Splitting.} By Lemma~\ref{lem:splitting} and the last line of its
+proof, there is $C=c(T_N)\in\Ione(T_N)$ with
+$\Sn{C-B}\le\sum_{k\ge n+1}\gamma_k\le2^{-n-3}\kappa$.
+
+\emph{Limit.} Split
+$\ip{c(T)\xi}\zeta=\ip{Cv}w+\ip{c(\hat T_N)(\xi-P_N\xi)}\zeta+\ip{(c(T)-c(\hat T_N))\xi}\zeta$;
+the first term is computed as in Section~\ref{sec:proof} using
+Lemma~\ref{lem:ri-tower}(4). We bound the errors in $X_\Omega$--$X_\Omega'$ duality.
+Since $C-B$ acts on $K_N$ as the restriction of $(C-B)\otimes I$, Lemma~\ref{lem:ri-tower}(1),(2),(4) give
+\[
+|\ip{(C-B)v}w|\le\|(C-B)\otimes I\|_{X_\Omega}\|P_N\xi\|_{X_\Omega}\|P_N\zeta\|_{X_\Omega'}
+\le\Sn{C-B}\,H\le2^{-n-3}\kappa H\le\tfrac18\kappa .
+\]
+Since $\|c(\hat T_N)\|_{X_\Omega}=\|C\otimes I\|_{X_\Omega}\le\Sn C\le1$, the
+second term has modulus at most
+$\|\xi-P_N\xi\|_{X_\Omega}\|\zeta\|_{X_\Omega'}\le\frac18\kappa$. By (L2) in the
+operator algebra of $X_\Omega$ and Lemma~\ref{lem:ri-tower}(3), the third term
+has modulus at most
+$L(T_N)\cdot2\tau_{N+1}\cdot H\le H\gamma_N/7\le H\,2^{-N-3}\kappa/7\le\frac1{56}\kappa$,
+using (C2) (for $N\ge n+1$, $\kappa_{n+1}$ is in the minimum) and $N\ge n$. Hence
+\[
+\operatorname{Re}\ip{c(T)\xi}\zeta\ge\tfrac35\kappa-\tfrac18\kappa-\tfrac18\kappa-\tfrac1{56}\kappa>0,
+\]
+a contradiction. Conjugating by $\Theta$ proves Theorem~\ref{thm:ri}.
+\qed
+
+\begin{remark}[What changed relative to Section~\ref{sec:proof}]
+The $L^p$ proof normalises $\xi$ in $L^p$ and $\zeta$ in $L^q$, and needs
+$P_k\zeta\to\zeta$ in $L^q$. Here both are normalised in $L^1(\mu)$, where
+$P_k$ converges strongly on both sides, and the price, the factor $H$ in the
+Split and polynomial errors, is absorbed by the factor $2^{-n}$ that (C2)
+already provides, choosing $n$ before $\kappa=\kappa_{n+1}$. The dual side
+never needs norm convergence in $X_\Omega'$: $P_N\zeta$ enters only through the
+exact identity of Lemma~\ref{lem:ri-tower}(4). No Boyd-index or reflexivity
+hypothesis is used.
+\end{remark}
+
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[$p=\infty$]
@@ -925,20 +1211,19 @@ non-zero vector is a proper, closed, invariant subspace. In particular this
 applies to $\mathbf T$.
 \end{remark}
 
-\begin{remark}[$p=1$]
-$\mathbf T$ is a quasinilpotent contraction on $L^1[0,1]$, but the proof of
-(3) does not apply there. It uses $\zeta\in X_q$ with
-$\|\zeta-P_k\zeta\|_q\to0$: this norm convergence is what the Fibers estimate
-on the dual side needs (Lemma~\ref{lem:fibers} with $r=q$). The Limit step
-does not need it: its first term uses only the exact identity
-$\ip{Cv}{P_N\zeta}=\ip{P_NCv}\zeta$, and its second term only the primal error
-$\|\xi-P_N\xi\|_p$. For $q=\infty$ the convergence fails, because
-$\bigcup_NK_N$ is not norm-dense in $L^\infty$. Operators without
-non-trivial invariant subspaces on $\ell^1$ are due to Read \cite{Read85}, and
-by a theorem of Cheng, Fang and Jiang \cite[Theorem~1.8]{Halmos3}, which rests
-on Read's work, $L^1[0,1]$ itself carries an operator with no non-trivial
-closed invariant subspace. Whether $\mathbf T$ itself is transitive on
-$L^1[0,1]$ remains unknown to us.
+\begin{remark}[$p=1$]\label{rem:p1}
+By Theorem~\ref{thm:ri}, $\mathbf T$ is transitive on $L^1[0,1]$. In v1 of
+this paper we left this open, because the proof of Section~\ref{sec:proof}
+runs the Fibers estimate for the annihilator in $L^q$ and $q=\infty$ fails
+the needed norm convergence. Section~\ref{sec:ri} runs Fibers for both the
+vector and the annihilator in the scalar $L^1$ norm, where $P_N$ does converge
+strongly, and uses Reach (b) with $r=r'=1$; no norm convergence in $L^\infty$
+is needed. Transitive operators on $L^1[0,1]$ were known before: $L^1[0,1]$
+contains a complemented copy of $\ell^1$, operators without non-trivial
+invariant subspaces on $\ell^1$ are due to Read \cite{Read85}, and by a
+theorem of Cheng, Fang and Jiang \cite[Theorem~1.8]{Halmos3}, which rests on
+Read's work, $L^1[0,1]$ itself carries such an operator. Read-type
+constructions also cover many other non-reflexive spaces \cite{GR}.
 \end{remark}
 
 \begin{remark}[The adjoint]
@@ -951,8 +1236,8 @@ every $1<p<\infty$.
 
 \begin{remark}[Equal weights and $L^p(0,\infty)$]\label{rem:equal}
 If every slot gets weight $\frac12$ (that is, $\lambda_m=1$, so the
-neighbour ratio of \eqref{eq:weights} is $1$), the whole proof goes through
-verbatim with $\lambda=1$ in all constants. The measure $\mu$ is then
+neighbour ratio of \eqref{eq:weights} is $1$), the tower construction and the proof
+of Section~\ref{sec:proof} still apply, with $\lambda=1$ in all constants. The measure $\mu$ is then
 $\sigma$-finite with $\mu(\Omega)=\prod_kD_k/2=\infty$, and $\Omega$ is a
 countable union of pieces of finite measure. The same argument gives one
 operator on $L^p(0,\infty)$ that is transitive for every $1<p<\infty$. For
@@ -991,9 +1276,12 @@ needed. Whether $\ell^p$, $1<p<\infty$, $p\ne2$, carries a transitive
 operator is, as far as we know, open.
 \item \emph{Real scalars.} Lemma~\ref{lem:mult} uses complex roots, and the
 real case is not covered.
-\item \emph{Other reflexive spaces}, for example general uniformly convex or
-reflexive spaces with an unconditional basis, and \emph{the invariant subset
-problem} on $L^p$. Our $T$ is a contraction, and $T^k\to0$ in norm, so every
+\item \emph{Other reflexive spaces.} Section~\ref{sec:ri} covers every
+separable rearrangement-invariant space on $[0,1]$. Extending the
+construction to reflexive spaces with an unconditional basis in
+general, including $\ell^p$ for $1<p<\infty$ and $p\ne2$, remains a
+question.
+\item \emph{The invariant subset problem} on $L^p$. Our $T$ is a contraction, and $T^k\to0$ in norm, so every
 orbit is bounded and tends to $0$. The method therefore says nothing about
 invariant closed subsets.
 \end{enumerate}
