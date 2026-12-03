@@ -29,7 +29,7 @@
 
 \author{Lee Marshall}
 
-\date{2 December 2026 (v1); v2, 2 December 2026}
+\date{2 December 2026 (v1); v2, 2 December 2026; v2.1, 2 December 2026}
 
 
 
@@ -44,7 +44,11 @@ reflexive Banach space. The same operator is transitive on every separable
 rearrangement-invariant Banach function space on $[0,1]$, for example on
 $L^1[0,1]$, on the separable Lorentz spaces and on the separable Orlicz
 spaces; this includes reflexive rearrangement-invariant spaces other than
-the $L^p$ spaces. The method is that of the recent counterexample on
+the $L^p$ spaces. For each integer $h\ge2$ the same method gives a
+transitive operator $T$ on all of these spaces whose power $T^h$ has a
+non-trivial closed invariant subspace, which is reducing on $L^2[0,1]$;
+for $h=2$ this answers Halmos's $T^2$ question negatively. The method is
+that of the recent counterexample on
 $\ell^2$ due to Claude (Anthropic), \emph{A counterexample to the invariant
 subspace problem on $\ell^2$} (December 2026; Lean theorem
 \texttt{IspMinimal.\allowbreak exists\_no\_\allowbreak invariant\_subspace}): a tower of finite
@@ -147,6 +151,14 @@ spaces. The existence of a transitive operator on $L^1[0,1]$ was already
 known (Remark~\ref{rem:p1}). Theorem~\ref{thm:ri} shows that the operator of
 Theorem~\ref{thm:main} also has this property on $L^1[0,1]$.
 
+\noindent Section~\ref{sec:T2} shows that the same method, with every
+$D_k\equiv1\pmod h$, gives for each $h\ge2$ a transitive operator whose
+power $T^h$ is reducible on $L^2[0,1]$ (and has a non-trivial closed
+invariant subspace on every separable rearrangement-invariant space). For
+$h=2$ this answers Halmos's $T^2$ question negatively
+(Corollary~\ref{cor:T2}). The parity behind this is already present in
+the construction of \cite{Anthropic} (Remark~\ref{rem:anthropicT2}).
+
 \noindent The restriction $p\ne2$ is needed only because $L^2[0,1]$ is a
 Hilbert space. Theorem~\ref{thm:main} does cover $p=2$, but that case is the
 theorem of Claude (Anthropic) \cite{Anthropic}; for it the present paper only
@@ -158,7 +170,8 @@ multiplier lemma. Section~\ref{sec:step} proves the step lemma, Reach and
 Split, with explicit constants. Section~\ref{sec:tower} builds the tower,
 the measure space and $T$, and proves (1), (2) and the identification with
 $L^p[0,1]$. Section~\ref{sec:proof} proves (3). Section~\ref{sec:ri} proves
-the extension to rearrangement-invariant spaces. Section~\ref{sec:remarks}
+the extension to rearrangement-invariant spaces. Section~\ref{sec:T2}
+treats Halmos's $T^2$ question. Section~\ref{sec:remarks}
 discusses $p=1$, $p=\infty$, $\ell^p$ and other variants.
 
 \section{Notation}\label{sec:notation}
@@ -1202,6 +1215,263 @@ exact identity of Lemma~\ref{lem:ri-tower}(4). No Boyd-index or reflexivity
 hypothesis is used.
 \end{remark}
 
+\section{A transitive operator whose square is reducible}\label{sec:T2}
+
+Halmos asked whether an operator $T$ on Hilbert space must have a
+non-trivial closed invariant subspace whenever $T^2$ has one
+\cite{Halmos70,FJKP}. Contino and Gallardo-Guti\'errez record this
+\emph{$T^2$-problem} as open and note that Foias, Jung, Ko and Pearcy
+conjectured it might be equivalent to the invariant subspace problem
+\cite{CGG}. On $\ell^1$ the answer is negative, by Read's operator, all of
+whose powers $R^n$, $n\ge2$, have non-trivial invariant subspaces
+\cite{Read86}. In this section we observe that a small restriction on the
+choice of the $D_k$ in Construction~\ref{con:tower} gives a negative answer
+on Hilbert space, and at the same time on every separable
+rearrangement-invariant space on $[0,1]$. As Remark~\ref{rem:anthropicT2}
+explains, the parity that drives the argument is already present in the
+construction of \cite{Anthropic}.
+
+Fix an integer $h\ge2$ and put $\theta=e^{2\pi i/h}$.
+
+\subsection{The $h$-graded tower}\label{sec:hgraded}
+In the proof of Lemma~\ref{lem:mult} the multipliers are $u_0=-1$, then $M$
+copies of each root $r_i$, then $Z\ge0$ zeros, then $u_{D-1}=1$, so that
+$D=2+Md'+Z$; the number $Z$ is left free subject to $D\ge2d+1$. The
+\emph{$h$-graded tower} is Construction~\ref{con:tower} with the following
+choice at step~(3). Given $d=d_k$ and $\tau=\tau_{k+1}$, let $M$ and $d'$
+be as in that proof, let
+\[
+D\ \text{be the least integer with}\ D\ge\max(2d+1,\,2+Md')\ \text{and}\ D\equiv1\pmod h,
+\]
+and pad with $Z=D-2-Md'\ge0$ interior zeros. Zeros do not change
+$\prod_j(1-u_jz)$, and they leave $u_0=-1$, $u_{D-1}=1$ and $|u_j|\le\tau$
+for $0<j<D-1$ unchanged. So all conclusions of Lemma~\ref{lem:mult} hold,
+and Lemma~\ref{lem:step} applies verbatim with this $D=D_k$.
+
+No other part of the construction or of the proofs is affected.
+Conditions (C1)--(C3) are imposed on $\tau_{k+1}$ before $D_k$ is chosen.
+They depend on earlier $D_j$, through $d_k$, $T_k$ and
+$\kappa_1,\dots,\kappa_k$, but for any such data a sufficiently small
+$\tau_{k+1}>0$ satisfies them. The proof of Split (c) uses only the bound
+$\lambda$ on the ratio of adjacent slot weights, which holds for every $D$.
+The proof of Reach (b) uses only $D\ge2d+1$, and gives a constant
+$\kappa_{k+1}>0$ for each block, defined after $D_k$. The weight, mass and
+path estimates of Sections~\ref{sec:tower}--\ref{sec:ri} use only
+$w_0=w_{D-1}=\frac12$ and \eqref{eq:wsum}, valid for every $D\ge3$. Hence
+Theorems~\ref{thm:main} and~\ref{thm:ri} hold for the operator $\mathbf T$
+built from the $h$-graded tower. Since $d_0=1$ and $d_{k+1}=d_kD_k$, also
+$d_k\equiv1\pmod h$ for every $k$.
+
+\begin{theorem}\label{thm:twist}
+Let $T$ on $X_1=L^1(\Omega,\mu)$ and $\mathbf T=\Theta T\Theta^{-1}$ on
+$L^1[0,1]$ be built from the $h$-graded tower. There is a measurable
+function $\chi:\Omega\to\{1,\theta,\dots,\theta^{h-1}\}$ such that, if
+$\Gamma$ denotes multiplication by $\chi$,
+\begin{equation}\label{eq:twist}
+\Gamma T\Gamma^{-1}=\theta\,T\qquad\text{on }X_1 .
+\end{equation}
+For $a\in\mathbb Z/h$ let $B_a=\chi^{-1}(\theta^a)$ and
+$\tilde B_a=\Psi(B_a)\subseteq[0,1]$, defined up to null sets. Let $X$ be
+any separable rearrangement-invariant space on $[0,1]$
+(Definition~\ref{def:ri}), for example $L^p[0,1]$ with $1\le p<\infty$, in
+particular the Hilbert space $L^2[0,1]$. Put
+$X^{(a)}=\{f\in X:f=0\text{ a.e.\ off }\tilde B_a\}$. Then:
+\begin{enumerate}
+\item $\mathbf T$ has no closed invariant subspace in $X$ other than
+$\{0\}$ and $X$;
+\item $X=X^{(0)}\oplus\dots\oplus X^{(h-1)}$, each $X^{(a)}$ is closed with
+$\{0\}\ne X^{(a)}\ne X$, and $\mathbf TX^{(a)}\subseteq X^{(a+1)}$; hence
+each $X^{(a)}$ is invariant under $\mathbf T^{jh}$ for every $j\ge1$;
+\item for $X=L^2[0,1]$ the $X^{(a)}$ are mutually orthogonal and each
+reduces $\mathbf T^h$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:T2}
+There is a bounded operator on a separable infinite-dimensional Hilbert
+space with no non-trivial closed invariant subspace whose square has a
+non-trivial reducing subspace. Thus Halmos's $T^2$-problem has a negative
+answer. The same operator, restricted, has the corresponding properties
+(with ``invariant'' in place of ``reducing'') on every separable
+rearrangement-invariant space on $[0,1]$.
+\end{corollary}
+
+\begin{proof}
+Take $h=2$ in Theorem~\ref{thm:twist} and $X=L^2[0,1]\cong\ell^2$.
+\end{proof}
+
+\subsection{The graded step}
+
+\begin{lemma}[Graded step]\label{lem:gradedstep}
+Let $(K,t)$ be a block of dimension $d$ with cyclic vector $e$, where
+$K=\C^{(\Omega_K,m)}$. Let $\chi_K:\Omega_K\to\{\theta^a\}$ and let
+$\Gamma_K$ be multiplication by $\chi_K$. Assume
+\[
+\Gamma_Kt\Gamma_K^{-1}=\theta t,\qquad \Gamma_Ke=e,\qquad d\equiv1\pmod h .
+\]
+Let $D\equiv1\pmod h$, and let $S$ on $K^D$ be the operator of
+Lemma~\ref{lem:step}. Put $\chi'(\omega,j)=\chi_K(\omega)\theta^j$ on
+$\Omega_K\times[D]$, and let
+$\Gamma'=\Gamma_K\otimes\operatorname{diag}(\theta^j)$ be multiplication by
+$\chi'$. Then
+\[
+\Gamma'S\Gamma'^{-1}=\theta S,\qquad\Gamma'c=c\ \ (c=(e,0,\dots,0)),\qquad
+\Gamma'J=J\Gamma_K,
+\]
+where $Jf=f\otimes(\mathbf 1_{\{0\}}+\mathbf 1_{\{D-1\}})$.
+\end{lemma}
+
+\begin{proof}
+Say that $A$ has \emph{degree} $k$ if $\Gamma'A\Gamma'^{-1}=\theta^kA$. Then
+$x=t\otimes1$ has degree $1$, because $\Gamma_Kt\Gamma_K^{-1}=\theta t$ and
+$\operatorname{diag}(\theta^j)$ commutes with $1$. Next,
+$U=1\otimes\operatorname{diag}(u_j)$ has degree $0$, because it commutes with
+the diagonal $\Gamma'$. Finally, $H$ has degree $1$. At slot $0$ both
+$(\Gamma'H\Gamma'^{-1}v)_0$ and $\theta(Hv)_0$ vanish, and for $j\ge1$
+\[
+(\Gamma'H\Gamma'^{-1}v)_j=\chi_K\theta^j\,\chi_K^{-1}\theta^{-(j-1)}v_{j-1}=\theta(Hv)_j .
+\]
+Hence $y=xU+\tau H$ has degree $1$. Since $\Gamma'c=(\Gamma_Ke,0,\dots,0)=c$,
+the basis vectors of Lemma~\ref{lem:basis} satisfy
+\[
+\Gamma'f_{a+db}=\Gamma'x^ay^bc=\theta^{a+b}f_{a+db}=\theta^{a+db}f_{a+db},
+\]
+where the last step uses $d\equiv1\pmod h$. So $\Gamma'f_i=\theta^if_i$ for
+every $i$. By Lemma~\ref{lem:S}, $Sf_i=\omega_if_{i+1}$ for $i<\hat d-1$,
+including the carry steps $i\equiv d-1\pmod d$, and $Sf_{\hat d-1}=0$. Hence
+$\Gamma'S\Gamma'^{-1}f_i=\theta^{-i}\omega_i\theta^{i+1}f_{i+1}=\theta Sf_i$
+for $i<\hat d-1$, and both sides vanish for $i=\hat d-1$. For $J$:
+$\Gamma'Jf=(\Gamma_Kf)\otimes(\mathbf 1_{\{0\}}+\theta^{D-1}\mathbf 1_{\{D-1\}})=J\Gamma_Kf$,
+since $\theta^{D-1}=1$; both end slots have phase one.
+\end{proof}
+
+The congruence $d\equiv1$ is needed for this argument. $R$ sends
+$f_{(d-1)+db}$, of degree $d-1+b$, to $f_{d(b+1)}$, of degree $b+1$, and
+this raises the degree by $1$ only if $d\equiv1\pmod h$. The congruence
+$D\equiv1$ is needed for $J$, and to give $d_{k+1}=d_kD_k\equiv1$ at the
+next level.
+
+\subsection{Proof of Theorem~\ref{thm:twist}}
+\emph{Finite levels.} On $\Omega_N$ put $\chi_N(a)=\prod_{k<N}\theta^{a_k}$,
+and let $\Gamma_N$ be multiplication by $\chi_N$ on $K_N$. Then
+$\Gamma_{N+1}=\Gamma_N\otimes\operatorname{diag}(\theta^j)$. We claim
+$\Gamma_NT_N\Gamma_N^{-1}=\theta T_N$ and $\Gamma_Ne_N=e_N$, where $e_N$ is
+the cyclic vector of $T_N$. For $N=0$ this holds because $T_0=0$ and
+$\chi_0=1$. Lemma~\ref{lem:gradedstep}, applied with $d=d_N\equiv1$ and
+$D=D_N\equiv1$, passes the claim from $N$ to $N+1$. The lemma also gives
+$\Gamma_{N+1}J_N=J_N\Gamma_N$.
+
+\emph{The limit.} For $j\in\Omega$ let $\chi(j)=\prod_{k\ge0}\theta^{j_k}$,
+an eventually constant product: if $j\in\Omega_N\times E_N$, then
+$j_k\in\{0,D_k-1\}$ for $k\ge N$, and $\theta^{D_k-1}=1$, so every factor
+with $k\ge N$ equals $1$ and $\chi(j)=\chi_N(j_{<N})$. In particular $\chi$
+is constant on the cylinders of Lemma~\ref{lem:dense}, hence measurable,
+and $\Gamma\iota_N=\iota_N\Gamma_N$. Since $|\chi|=1$, $\Gamma$ is an
+invertible isometry of every $X_r$, $1\le r\le\infty$, with inverse
+multiplication by $\bar\chi$. In the splitting $\mu=m_n\otimes\mu^{(n)}$ we
+have $\chi(j)=\chi_n(j_{<n})\chi^{(n)}(j_{\ge n})$, where
+$\chi^{(n)}(s)=\prod_{k\ge n}\theta^{s_k}$ is again an eventually constant
+product. So $\Gamma=\Gamma_n\otimes\chi^{(n)}$. The tail multiplier
+$\chi^{(n)}$ commutes with $\hat T_n=T_n\otimes I$ and cancels in the
+conjugation, so on every $X_r$, $1\le r\le\infty$,
+\[
+\Gamma\hat T_n\Gamma^{-1}=(\Gamma_nT_n\Gamma_n^{-1})\otimes I=\theta\hat T_n .
+\]
+Conjugation by the isometry $\Gamma$ preserves operator norms, and
+$\hat T_n\to T$ in norm on every $X_r$. This proves \eqref{eq:twist}, and
+the same identity on every $X_r$.
+
+\emph{The space $X$.} Let $X$ be a separable rearrangement-invariant space
+and $X_\Omega=\{F:\Theta F\in X\}$ as in Section~\ref{sec:ri}; for
+$X=L^p[0,1]$ this is $X_p$ with a rescaled norm. Since $|\chi F|=|F|$,
+axiom (R1) makes $\Gamma$ an isometry of $X_\Omega$. By
+Lemma~\ref{lem:ri-tower}(3) and $X_\Omega\subseteq X_1$, $T$ on $X_\Omega$
+is the restriction of $T$ on $X_1$, so \eqref{eq:twist} holds on
+$X_\Omega$. Let $\mathcal E_a$ be multiplication by $\mathbf 1_{B_a}$. By
+(R1) it is a contraction of $X_\Omega$; the $\mathcal E_a$ are idempotent,
+mutually annihilating and sum to the identity. So
+$X_\Omega=\bigoplus_a\mathcal E_aX_\Omega$, and each range
+$\mathcal E_aX_\Omega=\ker(I-\mathcal E_a)$ is closed. Each $\mathcal E_a$
+is a polynomial in $\Gamma$:
+$\mathcal E_a=h^{-1}\sum_{k<h}\theta^{-ak}\Gamma^k$. If
+$F\in\mathcal E_aX_\Omega$, that is $\Gamma F=\theta^aF$, then
+\eqref{eq:twist} gives $\Gamma TF=\theta T\Gamma F=\theta^{a+1}TF$. So
+$T\mathcal E_aX_\Omega\subseteq\mathcal E_{a+1}X_\Omega$ and
+$T^h\mathcal E_aX_\Omega\subseteq\mathcal E_aX_\Omega$. Equivalently, $T^h$
+commutes with $\Gamma$ and hence with every $\mathcal E_a$.
+
+\emph{Non-triviality.} Since $D_0\equiv1\pmod h$ and $D_0\ge3$, we have
+$D_0\ge h+1$. For $a\in\{0,\dots,h\}$ the first-level cylinder
+$C_a=\{j\in\Omega:j_0=a,\ j_{\ge1}\in E_1\}$ (the atom $a$ of $K_1$) has
+mass $w^{(0)}_a>0$ and lies in $B_{a\bmod h}$. Its indicator lies in
+$X_\infty\subseteq X_\Omega$. Hence, for $0\le a<h$,
+$\mathbf 1_{C_a}\in\mathcal E_aX_\Omega$ is non-zero, while
+$\mathbf 1_{C_{a+1}}\in X_\Omega$ is non-zero and lies in a different grade,
+so it is not in $\mathcal E_aX_\Omega$. Thus
+$\{0\}\ne\mathcal E_aX_\Omega\ne X_\Omega$, and $\mathcal E_aX_\Omega$ is
+invariant under $T^h$ and so under $T^{jh}=(T^h)^j$. Transitivity of $T$ on
+$X_\Omega$ is Theorem~\ref{thm:ri}, which applies to the $h$-graded tower by
+Section~\ref{sec:hgraded} (for $L^p$ with $1<p<\infty$ it is also part (3)
+of Theorem~\ref{thm:main}).
+
+\emph{Hilbert space.} For $X_2$ the $\mathcal E_a$ are multiplications by
+real indicators of disjoint sets, hence mutually orthogonal orthogonal
+projections. They commute with $T^h$, so each $\mathcal E_aX_2$ reduces
+$T^h$.
+
+\emph{Transfer.} $\Theta$ is induced by the point map $\Psi$
+(Section~\ref{sec:ident}). So $\Theta\mathcal E_aX_\Omega=X^{(a)}$, and
+$\Theta\Gamma\Theta^{-1}$ is multiplication by $\chi\circ\Psi^{-1}$. All
+statements transfer to $\mathbf T$ on $X$.
+\qed
+
+\begin{remark}[Shape of $\mathbf T$]\label{rem:twistshape}
+With respect to $X=\bigoplus_{a\in\mathbb Z/h}X^{(a)}$, $\mathbf T$ is a
+cyclic block shift: $\mathbf T=\sum_aC_a$ with
+$C_a:X^{(a)}\to X^{(a+1)}$. In particular, for $h=2$ and $X=L^2[0,1]$,
+\[
+\mathbf T=\begin{pmatrix}0&C_1\\ C_0&0\end{pmatrix},\qquad
+\mathbf T^2=C_1C_0\oplus C_0C_1 .
+\]
+This is the shape of the operators
+$A_T=\left(\begin{smallmatrix}0&I\\T&0\end{smallmatrix}\right)$ studied by
+Foias, Jung, Ko and Pearcy \cite{FJKP} and Contino and Gallardo-Guti\'errez
+\cite[\S3]{CGG}, with $I$ and $T$ replaced by $C_1$ and $C_0$. Choosing
+every $D_k\equiv1$ modulo $\operatorname{lcm}(h_1,\dots,h_s)$ gives one
+operator with $\mathbf T^{h_1},\dots,\mathbf T^{h_s}$ all reducible on
+$L^2$. Our method cannot reach all $h$ at once: $D_0-1$ would have to be
+divisible by every $h$. We do not know whether a transitive operator on
+Hilbert space can have every power $T^n$, $n\ge2$, intransitive, as Read's
+operator does on $\ell^1$ \cite{Read86}.
+\end{remark}
+
+\begin{remark}[The operator of \cite{Anthropic}]\label{rem:anthropicT2}
+The argument above applies to the construction as written in the paper
+\cite{Anthropic}. There the base block is $K_0=\C$, $T_0=0$, so $d_0=1$,
+and the multipliers of \cite[Lemma~3.1]{Anthropic} have
+$D=\nu(d-1)+2d+1$ with an integer $\nu$. If $d$ is odd, then $\nu(d-1)$ is
+even, so $D$ is odd, and so is $dD$. Starting from $d_0=1$, with
+$d_{n+1}=d_nD_n$, induction shows that every $d_n$ and every $D_n$ is odd.
+The step of \cite[Lemma~3.2]{Anthropic} has the same carry structure as
+Lemma~\ref{lem:S}, so Lemma~\ref{lem:gradedstep} with $h=2$ gives sign
+unitaries $\Gamma_n$ on its finite blocks with $\Gamma_nT_n\Gamma_n=-T_n$.
+Its embedding $b\mapsto([b]_0+[b]_{D-1})/\sqrt2$ intertwines $\Gamma_n$ and
+$\Gamma_{n+1}$, because $D_n-1$ is even. The compatible $\Gamma_n$ define a
+self-adjoint unitary on the dense union of the blocks, which extends to a
+self-adjoint unitary $\Gamma$ on the Hilbert completion. On every later
+block $\Gamma$ anticommutes with $T_n\otimes I$, so by density it
+anticommutes with the extension $\hat T_n$, and by norm convergence with
+the limit operator $T$. The first block already contains both signs,
+witnessed by slots $0$ and $1$, so both eigenspaces of $\Gamma$ are
+non-trivial, and they reduce $T^2$. In an orthonormal basis adapted to
+these eigenspaces, $\Gamma$ is diagonal with entries $\pm1$; since
+\cite{Anthropic} identifies the completion with $\ell^2$ by an arbitrary
+unitary, $\Gamma$ need not be diagonal in the standard basis of $\ell^2$.
+The witness chosen in the Lean formalisation of \cite{Anthropic} uses a
+different multiplier count and realisation of the limit, and we have not
+checked whether it carries the same grading.
+\end{remark}
+
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[$p=\infty$]
@@ -1292,7 +1562,8 @@ The method is that of Claude (Anthropic) \cite{Anthropic}, which we follow
 closely. Any error in the adaptation is ours. The adaptation, the proofs and
 the numerical checks were developed with the assistance of AI models (Claude,
 Anthropic; Codex, OpenAI), and the manuscript was checked by three independent
-AI-assisted referee reads; the author has reviewed the final text and takes
+AI-assisted referee reads, and Section~\ref{sec:T2}, added in v2.1, was
+also checked by an AI-assisted referee read; the author has reviewed the final text and takes
 responsibility for it.
 
 \begin{thebibliography}{99}
@@ -1307,13 +1578,19 @@ responsibility for it.
 
 \bibitem{BL} J.~Bergh and J.~L\"ofstr\"om, \emph{Interpolation Spaces. An Introduction}, Springer, 1976.
 
+\bibitem{CGG} M.~Contino and E.~A. Gallardo-Guti\'errez, \emph{A note on a Halmos problem}, arXiv:2409.01167, 2024.
+
 \bibitem{CP11} I.~Chalendar and J.~R. Partington, \emph{Modern Approaches to the Invariant-Subspace Problem}, Cambridge Tracts in Math. 188, Cambridge Univ. Press, 2011.
 
 \bibitem{CP25} I.~Chalendar and J.~R. Partington, \emph{Recent perspectives on the invariant subspace problem}, arXiv:2507.21834v2, October 2026.
 
 \bibitem{Enflo} P.~Enflo, \emph{On the invariant subspace problem for Banach spaces}, Acta Math. \textbf{158} (1987), no.~3--4, 213--313.
 
+\bibitem{FJKP} C.~Foias, I.~B. Jung, E.~Ko and C.~Pearcy, \emph{Transitive operators and a problem of Halmos}, Indiana Univ. Math. J. \textbf{56} (2007), no.~1, 119--133.
+
 \bibitem{GR} S.~Grivaux and M.~Roginskaya, \emph{A general approach to Read's type constructions of operators without non-trivial invariant closed subspaces}, Proc. London Math. Soc. (3) \textbf{109} (2014), no.~3, 596--652; arXiv:1301.6143.
+
+\bibitem{Halmos70} P.~R. Halmos, \emph{Ten problems in Hilbert space}, Bull. Amer. Math. Soc. \textbf{76} (1970), 887--933.
 
 \bibitem{Halmos3} L.~Cheng, J.~Fang and C.~Jiang, \emph{On the third problem of Halmos on Banach spaces}, arXiv:2203.14670.
 
@@ -1324,6 +1601,8 @@ responsibility for it.
 \bibitem{Read84} C.~J. Read, \emph{A solution to the invariant subspace problem}, Bull. London Math. Soc. \textbf{16} (1984), 337--401.
 
 \bibitem{Read85} C.~J. Read, \emph{A solution to the invariant subspace problem on the space $\ell_1$}, Bull. London Math. Soc. \textbf{17} (1985), 305--317.
+
+\bibitem{Read86} C.~J. Read, \emph{A short proof concerning the invariant subspace problem}, J. London Math. Soc. (2) \textbf{34} (1986), no.~2, 335--348.
 
 \bibitem{Read89} C.~J. Read, \emph{The invariant subspace problem on some Banach spaces with separable dual}, Proc. London Math. Soc. (3) \textbf{58} (1989), 583--607.
 

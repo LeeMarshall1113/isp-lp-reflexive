@@ -1,6 +1,6 @@
 # One operator without non-trivial closed invariant subspaces on every separable rearrangement-invariant space on [0,1]
 
-Lee Marshall. v1 and v2 both dated 2 December 2026.
+Lee Marshall. v1, v2 and v2.1 all dated 2 December 2026.
 
 `paper.pdf` constructs a single bounded operator T on L^1[0,1]. On **every separable rearrangement-invariant space** on [0,1], T has no closed invariant subspace other than {0} and the whole space. Those spaces include:
 - L^p for 1 ≤ p < ∞;
@@ -11,10 +11,12 @@ T is also a quasinilpotent contraction on each of these spaces. Among the spaces
 
 v1 proved the L^p case for 1 < p < ∞. v2 adds Section 7 (Theorem 7.2), which covers all separable rearrangement-invariant spaces with the same operator. ℓ^p (p ≠ 2) remains open.
 
+v2.1 adds Section 8 (Theorem 8.1, Corollary 8.2) on Halmos's T² question: must an operator on Hilbert space have a non-trivial invariant subspace whenever its square does? Choosing every D_k ≡ 1 (mod h) in the same construction gives, for each h ≥ 2, an operator T that is transitive on L²[0,1] (and on every separable rearrangement-invariant space) while T^h has a non-trivial reducing subspace on L²[0,1]. With h = 2 this answers Halmos's question negatively. The parity behind this is already present in the construction of the ℓ² paper cited below (Remark 8.5).
+
 The method adapts the ℓ² construction of Claude (Anthropic), *A counterexample to the invariant subspace problem on ℓ²* (2 December 2026), <https://github.com/anthropics/formal-math/tree/main/isp-hilbert-spaces>.
 
 ## Contents
-- `paper.tex` and `paper.pdf`: the paper (17 pages).
+- `paper.tex` and `paper.pdf`: the paper (20 pages).
 - `check_step2.py`: a numerical check of the step lemma's estimates, with the paper's constants, on small instances (numpy).
 - `check_rank.py`: a numerical check of the kernel-basis structure used in the step lemma.
 
