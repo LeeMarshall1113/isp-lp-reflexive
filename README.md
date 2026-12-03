@@ -7,7 +7,7 @@ Lee Marshall. v1, v2 and v2.1 dated 2 December 2026; v3 dated 3 December 2026.
 - Lorentz spaces L^{p,q};
 - separable Orlicz spaces.
 
-T is also a quasinilpotent contraction on each of these spaces. Among the spaces covered are **reflexive** ones (L^p for 1 < p < ∞, reflexive Lorentz and Orlicz spaces). As far as we know, this is the first time the invariant subspace problem has been answered negatively on a reflexive Banach space.
+T is also a quasinilpotent contraction on each of these spaces. Among the spaces covered are **reflexive** ones (L^p for 1 < p < ∞, reflexive Lorentz and Orlicz spaces). The point of the paper is that one operator works for all of these spaces at once, including L^1. Transitive operators on any single space with a complemented copy of ℓ², such as L^p for 1 < p < ∞, also follow from the ℓ² counterexample by a short factorization argument ([isp-l2-transfer](https://github.com/LeeMarshall1113/isp-l2-transfer)), so a transitive operator on one such space is not by itself new.
 
 v1 proved the L^p case for 1 < p < ∞. v2 adds Section 7 (Theorem 7.2), which covers all separable rearrangement-invariant spaces with the same operator. ℓ^p (p ≠ 2) remains open.
 
