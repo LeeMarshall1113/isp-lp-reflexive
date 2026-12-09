@@ -1,5 +1,7 @@
 # One operator without non-trivial closed invariant subspaces on every separable rearrangement-invariant space on [0,1]
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990978.svg)](https://doi.org/10.5281/zenodo.24990978)
+
 Lee Marshall. v1, v2 and v2.1 dated 2 December 2026; v3 dated 3 December 2026.
 
 `paper.pdf` constructs a single bounded operator T on L^1[0,1]. On **every separable rearrangement-invariant space** on [0,1], T has no closed invariant subspace other than {0} and the whole space. Those spaces include:
@@ -29,3 +31,7 @@ The adaptation, the proofs and the checks were developed with AI assistance (Cla
 
 ## Licence
 Paper: CC BY 4.0. Code: MIT.
+
+## How to cite
+
+Lee Marshall, see DOI [10.5281/zenodo.24990978](https://doi.org/10.5281/zenodo.24990978).
